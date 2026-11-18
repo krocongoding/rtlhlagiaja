@@ -93,48 +93,6 @@
         </div>
     </div>
 
-    {{-- QUICK ACTION HUB --}}
-    <div class="card" style="margin-top: 24px; padding: 24px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-            <div>
-                <h3 style="font-size: 17px; font-weight: 800; color: var(--slate-900); margin:0;">
-                    <i class="fa-solid fa-bolt text-amber-500" style="color:#f59e0b;"></i> Pintasan Cepat Sistem
-                </h3>
-                <p class="muted" style="margin:2px 0 0 0; font-size:13px;">Akses cepat untuk memproses data, verifikasi, dan manajemen sistem.</p>
-            </div>
-        </div>
-
-        <div class="actions" style="gap:10px;">
-            <a class="btn primary" href="{{ route('admin.review.index') }}">
-                <i class="fa-solid fa-clipboard-check"></i> Proses Review & Publikasi
-            </a>
-
-            <a class="btn" href="{{ route('houses.map') }}">
-                <i class="fa-solid fa-earth-asia"></i> Peta Sebaran Realisasi
-            </a>
-
-            <a class="btn" href="{{ route('houses.index') }}">
-                <i class="fa-solid fa-list-check"></i> Kelola Semua Data RTLH
-            </a>
-
-            <a class="btn" href="{{ route('admin.surveyors.index') }}">
-                <i class="fa-solid fa-users-gear"></i> Kelola Petugas Surveyor
-            </a>
-
-            <a class="btn" href="{{ route('regions.index') }}">
-                <i class="fa-solid fa-map-pin"></i> Kelola Wilayah
-            </a>
-
-            <a class="btn" href="{{ route('surveyor.rtlh.index') }}">
-                <i class="fa-solid fa-briefcase"></i> Mode Surveyor
-            </a>
-
-            <a class="btn" href="{{ route('public.home') }}" target="_blank">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Cek Portal Publik
-            </a>
-        </div>
-    </div>
-
     {{-- INTERACTIVE VISUAL CHARTS --}}
     <div class="grid2" style="margin-top: 24px;">
         {{-- DONUT CHART: REALISASI ANGGARAN & BANTUAN --}}

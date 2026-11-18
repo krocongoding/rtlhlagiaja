@@ -24,6 +24,8 @@ class CpbmRequest extends FormRequest
             'district_id' => 'nullable|exists:regions,id',
             'region_id' => 'required|exists:regions,id',
             'phone' => 'nullable|string|max:30',
+            'latitude' => 'nullable|numeric|between:-6.7500,-6.6900',
+            'longitude' => 'nullable|numeric|between:108.5350,108.5800',
             'notes' => 'nullable|string|max:1000',
         ];
     }

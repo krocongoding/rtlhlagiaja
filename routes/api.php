@@ -111,8 +111,10 @@ Route::prefix('v1')->middleware(['auth:sanctum'])->group(function () {
 
     // CPBM mobile surveyor
     Route::prefix('surveyor/cpbm')->group(function () {
+        Route::get('/', [SurveyorCpbmApiController::class, 'index'])->name('api.surveyor.cpbm.index');
         Route::get('/search', [SurveyorCpbmApiController::class, 'search'])->name('api.surveyor.cpbm.search');
         Route::post('/', [SurveyorCpbmApiController::class, 'store'])->name('api.surveyor.cpbm.store');
+        Route::get('/{id}', [SurveyorCpbmApiController::class, 'show'])->name('api.surveyor.cpbm.show');
     });
 
     // CRUD rumah

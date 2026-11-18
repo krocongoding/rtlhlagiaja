@@ -12,7 +12,40 @@ use Illuminate\Http\Request;
 class SurveyorCpbmApiController extends Controller
 {
     /**
-     * Cari data CPBM untuk mobile surveyor.
+     * Tampilkan daftar CPBM untuk mobile surveyor.
+     * GET /api/v1/surveyor/cpbm
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $query = Cpbm::with(['district', 'region'])
+            ->withExists('houses')
+            ->latest('id');
+
+        if ($request->filled('search')) {
+            $query->search($request->string('search')->toString());
+        }
+
+        if ($request->filled('survey_status')) {
+            $status = $request->string('survey_status')->toString();
+            if ($status === 'sudah') {
+                $query->has('houses');
+            } elseif ($status === 'belum') {
+                $query->doesntHave('houses');
+            }
+        }
+
+        $perPage = min(max($request->integer('per_page', 20), 1), 100);
+        $paginated = $query->paginate($perPage);
+
+        $paginated->getCollection()->transform(
+            fn (Cpbm $c) => $this->formatCpbm($c)
+        );
+
+        return response()->json($paginated);
+    }
+
+    /**
+     * Cari data CPBM untuk mobile surveyor (autocomplete / quick search).
      * GET /api/v1/surveyor/cpbm/search?q={query}
      */
     public function search(Request $request): JsonResponse
@@ -36,6 +69,19 @@ class SurveyorCpbmApiController extends Controller
         $results = $cpbms->map(fn (Cpbm $cpbm) => $this->formatCpbm($cpbm));
 
         return response()->json($results);
+    }
+
+    /**
+     * Detail satu CPBM berdasarkan ID.
+     * GET /api/v1/surveyor/cpbm/{id}
+     */
+    public function show(int $id): JsonResponse
+    {
+        $cpbm = Cpbm::with(['district', 'region'])
+            ->withExists('houses')
+            ->findOrFail($id);
+
+        return response()->json($this->formatCpbm($cpbm));
     }
 
     /**
@@ -82,6 +128,8 @@ class SurveyorCpbmApiController extends Controller
             'district_name' => $cpbm->district?->name,
             'region_id'     => $cpbm->region_id,
             'village_name'  => $cpbm->region?->name,
+            'latitude'      => $cpbm->latitude ? (float) $cpbm->latitude : null,
+            'longitude'     => $cpbm->longitude ? (float) $cpbm->longitude : null,
             'full_address'  => $cpbm->full_address,
             'notes'         => $cpbm->notes,
             'has_house'     => (bool) ($cpbm->houses_exists ?? $cpbm->houses()->exists()),

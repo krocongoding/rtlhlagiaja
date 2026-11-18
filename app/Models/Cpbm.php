@@ -20,9 +20,16 @@ class Cpbm extends Model
         'district_id',
         'region_id',
         'phone',
+        'latitude',
+        'longitude',
         'notes',
         'created_by',
         'updated_by',
+    ];
+
+    protected $casts = [
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     public function district(): BelongsTo

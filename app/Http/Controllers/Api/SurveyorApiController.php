@@ -305,12 +305,14 @@ class SurveyorApiController extends Controller
                 'condition_id' => $house->ceiling->condition_id,
             ] : null,
             'roof' => $house->roof ? [
+                'frame_material_id'  => $house->roof->frame_material_id,
                 'frame_condition_id' => $house->roof->frame_condition_id,
                 'material_id'        => $house->roof->material_id,
                 'condition_id'       => $house->roof->condition_id,
             ] : null,
             'sanitation' => $house->sanitation ? [
                 'water_source_id'        => $house->sanitation->water_source_id,
+                'wastewater_disposal_id' => $house->sanitation->wastewater_disposal_id,
                 'toilet_available'       => $house->sanitation->toilet_available,
                 'toilet_type_id'         => $house->sanitation->toilet_type_id,
                 'fecal_disposal_type_id' => $house->sanitation->fecal_disposal_type_id,
@@ -397,12 +399,14 @@ class SurveyorApiController extends Controller
             'ceiling_condition_id'    => ['nullable', 'integer', 'exists:master_values,id'],
 
             // Atap
+            'roof_frame_material_id'  => ['nullable', 'integer', 'exists:master_values,id'],
             'roof_frame_condition_id' => ['nullable', 'integer', 'exists:master_values,id'],
             'roof_material_id'        => ['nullable', 'integer', 'exists:master_values,id'],
             'roof_condition_id'       => ['nullable', 'integer', 'exists:master_values,id'],
 
             // Sanitasi
             'water_source_id'         => ['nullable', 'integer', 'exists:master_values,id'],
+            'wastewater_disposal_id'  => ['nullable', 'integer', 'exists:master_values,id'],
             'toilet_available'        => ['nullable', 'boolean'],
             'toilet_type_id'          => ['nullable', 'integer', 'exists:master_values,id'],
             'fecal_disposal_type_id'  => ['nullable', 'integer', 'exists:master_values,id'],
