@@ -139,6 +139,21 @@ Route::middleware('auth')->group(function () {
         Route::get('/cpbm-search', [CpbmController::class, 'search'])
             ->name('cpbm.search');
 
+        Route::get('/cpbm/import', [CpbmController::class, 'importForm'])
+            ->name('cpbm.import');
+
+        Route::post('/cpbm/import/preview', [CpbmController::class, 'importPreview'])
+            ->name('cpbm.import.preview');
+
+        Route::post('/cpbm/import', [CpbmController::class, 'importStore'])
+            ->name('cpbm.import.store');
+
+        Route::get('/cpbm/template/excel', [CpbmController::class, 'downloadExcelTemplate'])
+            ->name('cpbm.template.excel');
+
+        Route::get('/cpbm/template/csv', [CpbmController::class, 'downloadCsvTemplate'])
+            ->name('cpbm.template.csv');
+
         Route::resource('cpbm', CpbmController::class);
     });
 

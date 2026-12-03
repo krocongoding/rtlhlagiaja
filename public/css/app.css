@@ -185,9 +185,9 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50% !important;
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,8 +195,8 @@ body {
 }
 
 .lapa-brand-logo img {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
@@ -204,13 +204,14 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 12px;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-weight: 800;
   font-size: 20px;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
 }
 
 .brand-logo img {
@@ -1955,6 +1956,11 @@ html.dark .stat-widget-icon.rose    { background: rgba(225,29,72,0.15); }
 .gov-sidebar-logo {
   width: 36px;
   height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
 }
 

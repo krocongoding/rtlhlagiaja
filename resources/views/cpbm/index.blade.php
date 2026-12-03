@@ -11,7 +11,11 @@
             </p>
         </div>
 
-        <div class="actions">
+        <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="{{ route('cpbm.import') }}" class="btn" style="display:inline-flex; align-items:center; gap:6px; background:#f0fdf4; color:#15803d; border-color:#86efac; font-weight:700;">
+                <i class="fa-solid fa-file-excel"></i>
+                <span>Import Excel / CSV</span>
+            </a>
             <button type="button" class="btn primary" onclick="openCpbmModal()" style="display:inline-flex; align-items:center; gap:6px;">
                 <span>+ Input CPBM Baru</span>
             </button>
@@ -19,9 +23,9 @@
     </div>
 
     {{-- FLASH MESSAGES --}}
-    @if(session('success'))
+    @if(session('ok') || session('success'))
         <div class="alert ok" style="margin-bottom: 20px;">
-            <div>{{ session('success') }}</div>
+            <div>{{ session('ok') ?? session('success') }}</div>
         </div>
     @endif
     @if(session('error'))

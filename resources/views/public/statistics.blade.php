@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-chart-simple"></i> DASHBOARD ANALITIK
-            </div>
             <h1>Statistik RTLH Kota Cirebon</h1>
             <p class="muted">
                 Rekapitulasi data geospasial dan agregasi data rumah tidak layak huni terverifikasi.
@@ -103,7 +100,7 @@
         <div style="padding: 20px 24px; border-bottom: 1px solid var(--slate-200); background: var(--slate-50); display:flex; justify-content:space-between; align-items:center;">
             <div>
                 <h3 style="font-size: 17px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">
-                    <i class="fa-solid fa-building-columns text-emerald-600" style="color:#059669;"></i> Rekapitulasi per Kecamatan
+                     Rekapitulasi per Kecamatan
                 </h3>
                 <p class="muted" style="font-size: 13px;">Ringkasan jumlah dan persentase unit RTLH per wilayah kecamatan.</p>
             </div>

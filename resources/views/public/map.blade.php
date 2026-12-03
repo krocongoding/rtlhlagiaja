@@ -104,10 +104,7 @@
     @endpush
 
     <div class="pagehead">
-        <div>
-            <div class="kicker">
-                <i class="fa-solid fa-earth-asia"></i> SISTEM INFORMASI GEOGRAFIS
-            </div>
+        <div>   
             <h1>Peta Sebaran RTLH Kota Cirebon</h1>
             <p class="muted">
                 Visualisasi titik koordinat rumah tidak layak huni yang telah diverifikasi dan dipublikasikan.

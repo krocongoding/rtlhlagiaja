@@ -5,10 +5,7 @@
         <div class="hero-glow"></div>
 
         <div>
-            <div class="kicker">
-                <span class="kicker-dot"></span>
-                PORTAL RESMI TERAS RUTILAHU KOTA CIREBON
-            </div>
+
 
             <h1>
                 Basis Data & WebGIS <br>
@@ -19,22 +16,6 @@
                 Platform terpadu pemetaan geospasial, inventarisasi kondisi fisik, dan transparansi data Rumah Tidak Layak Huni (RTLH) untuk percepatan bantuan perumahan di Kota Cirebon.
             </p>
 
-            <div class="actions">
-                <a class="btn primary large" href="{{ route('public.map') }}">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    Buka Peta Interaktif
-                </a>
-
-                <a class="btn large" href="{{ route('public.datasets') }}">
-                    <i class="fa-solid fa-file-csv"></i>
-                    Katalog & Download
-                </a>
-
-                <a class="btn large" href="{{ route('public.statistics') }}">
-                    <i class="fa-solid fa-chart-line"></i>
-                    Statistik
-                </a>
-            </div>
 
             {{-- HERO INTERACTIVE QUICK SEARCH --}}
             <div style="margin-top:20px; max-width:520px;">

@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-database"></i> KATALOG OPEN DATA
-            </div>
             <h1>Data RTLH Kota Cirebon</h1>
             <p class="muted">
                 Dataset rumah tidak layak huni terverifikasi yang dapat digunakan untuk perencanaan, riset, dan analisis spasial.
@@ -27,7 +24,6 @@
     {{-- FILTER CARD --}}
     <div class="card" style="margin-bottom: 24px;">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
-            <i class="fa-solid fa-filter text-emerald-600" style="color:#059669;"></i>
             <h3 style="font-size:16px; font-weight:700; color:var(--slate-900); margin:0;">Filter & Pencarian Data</h3>
         </div>
 
@@ -88,7 +84,7 @@
         <div style="padding: 20px 24px; border-bottom: 1px solid var(--slate-200); background: var(--slate-50); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
             <div>
                 <h3 style="font-size: 17px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px;">
-                    <i class="fa-solid fa-table-cells text-emerald-600" style="color:#059669;"></i> Daftar Unit RTLH Publik
+                     Daftar Unit RTLH Publik
                 </h3>
                 <p class="muted" style="font-size: 13px;">
                     Menampilkan <strong>{{ $houses->firstItem() ?? 0 }} – {{ $houses->lastItem() ?? 0 }}</strong> dari total <strong>{{ number_format($houses->total()) }}</strong> unit terpublikasi.

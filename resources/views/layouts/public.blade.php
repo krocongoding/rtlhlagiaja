@@ -12,6 +12,7 @@
     <meta name="theme-color" content="#0f172a">
 
     <title>{{ $title }} | Teras Rutilahu Kota Cirebon</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

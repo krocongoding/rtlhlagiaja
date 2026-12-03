@@ -135,7 +135,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-chart-column text-sky-600" style="color:#0284c7;"></i> Top Sebaran per Kelurahan
+                        <i class="fa-solid fa-chart-column text-sky-600" style="color:#0284c7;"></i> Statistik Sebaran per Kelurahan
                     </h3>
                     <p class="muted" style="font-size:12px; margin-top:2px;">Kelurahan dengan akumulasi pendataan RTLH terbanyak.</p>
                 </div>
@@ -161,7 +161,7 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid var(--slate-200); background: var(--slate-50); display:flex; justify-content:space-between; align-items:center;">
                 <div>
                     <h3 style="font-size: 15px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-hourglass-half text-amber-500" style="color:#d97706;"></i> Antrian Review Mendesak
+                         Antrian Review
                     </h3>
                     <p class="muted" style="font-size: 11.5px; margin:2px 0 0 0;">Menunggu keputusan verifikasi Administrator</p>
                 </div>
@@ -205,7 +205,7 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid var(--slate-200); background: var(--slate-50); display:flex; justify-content:space-between; align-items:center;">
                 <div>
                     <h3 style="font-size: 15px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-clock-rotate-left text-purple-600" style="color:#7c3aed;"></i> Aktivitas Sistem Terkini
+                         Aktivitas Sistem Terkini
                     </h3>
                     <p class="muted" style="font-size: 11.5px; margin:2px 0 0 0;">Riwayat tindakan audit dan operasi data terbaru</p>
                 </div>

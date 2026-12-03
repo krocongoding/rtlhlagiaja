@@ -8,6 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? config('app.name', 'Workspace Petugas Teras Rutilahu Cirebon') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,7 +228,6 @@
                             <div class="gov-notif-menu" id="notifDropdownMenu" style="display:none;">
                                 <div class="gov-notif-header">
                                     <div style="display:flex; align-items:center; gap:8px;">
-                                        <i class="fa-solid fa-bell" style="color:#d97706;"></i>
                                         <span style="font-weight:800; font-size:13px; color:var(--slate-900);">Catatan Revisi Admin</span>
                                     </div>
                                     @if(($pendingRevisionCount ?? 0) > 0)
