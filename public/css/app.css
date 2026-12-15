@@ -903,8 +903,8 @@ html.dark .card-glass {
 }
 
 .page-number.active {
-    background: var(--primary, #2563eb);
-    border-color: var(--primary, #2563eb);
+    background: var(--primary-700);
+    border-color: var(--primary-700);
     color: white;
 }
 

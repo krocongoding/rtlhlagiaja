@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\House;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // App CSS is custom (no Tailwind); use the matching pagination view
+        // so prev/next arrows render at button size, not full-width SVG.
+        Paginator::defaultView('pagination.default');
+        Paginator::defaultSimpleView('pagination.default');
+
         View::composer(['layouts.app', 'components.layouts.app'], function ($view) {
             $user = auth()->user();
             if (!$user) {
