@@ -10,13 +10,13 @@
 
         <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="{{ route('cpbm.index') }}" class="btn">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar
+                Kembali ke Daftar
             </a>
             <a href="{{ route('cpbm.template.excel') }}" class="btn" style="background:#15803d; color:#ffffff; border-color:#15803d; font-weight:700;">
-                <i class="fa-solid fa-file-excel"></i> Download Template Excel (.xlsx)
+                Download Template Excel (.xlsx)
             </a>
             <a href="{{ route('cpbm.template.csv') }}" class="btn" style="background:#0284c7; color:#ffffff; border-color:#0284c7; font-weight:700;">
-                <i class="fa-solid fa-file-csv"></i> Template CSV
+                Template CSV
             </a>
         </div>
     </div>
@@ -68,7 +68,7 @@
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <a href="{{ route('cpbm.import', ['reset' => 1]) }}" class="btn">
-                        <i class="fa-solid fa-rotate-left"></i> Unggah File Lain
+                        Unggah File Lain
                     </a>
 
                     @if($readyCount > 0)
@@ -76,7 +76,7 @@
                             @csrf
                             <input type="hidden" name="preview_token" value="{{ $preview['token'] }}">
                             <button type="submit" class="btn primary" style="font-weight:800;">
-                                <i class="fa-solid fa-check-double"></i> Konfirmasi & Simpan {{ number_format($readyCount) }} Data Valid
+                                Konfirmasi & Simpan {{ number_format($readyCount) }} Data Valid
                             </button>
                         </form>
                     @endif
@@ -180,7 +180,6 @@
     <div style="display:grid; grid-template-columns: 1.25fr 1fr; gap:20px; align-items:start;">
         <div class="card" style="padding:24px;">
             <h3 style="font-size:16px; font-weight:800; color:var(--slate-900); margin:0 0 6px 0; display:flex; align-items:center; gap:8px;">
-                <i class="fa-solid fa-cloud-arrow-up" style="color:#059669;"></i>
                 Unggah File Excel (.xlsx) atau CSV
             </h3>
             <p class="muted" style="font-size:13px; margin:0 0 18px 0;">
@@ -197,8 +196,7 @@
 
                     <label for="excel_file" style="display:block; border:2px dashed var(--slate-300); border-radius:12px; padding:26px 20px; text-align:center; background:var(--slate-50); cursor:pointer;">
                         <div style="font-size:28px; color:#059669; margin-bottom:8px;">
-                            <i class="fa-solid fa-file-excel"></i>
-                        </div>
+                            </div>
                         <div id="selectedFileLabel" style="font-size:13.5px; font-weight:700; color:var(--slate-800);">
                             Klik untuk memilih file <code>.xlsx</code> atau <code>.csv</code>
                         </div>
@@ -244,7 +242,7 @@
                 <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--slate-200); padding-top:16px;">
                     <a href="{{ route('cpbm.index') }}" class="btn">Batal</a>
                     <button type="submit" class="btn primary" style="font-weight:700;">
-                        <i class="fa-solid fa-magnifying-glass"></i> Pratinjau & Validasi Data
+                        Pratinjau & Validasi Data
                     </button>
                 </div>
             </form>
@@ -254,11 +252,11 @@
         <div style="display:flex; flex-direction:column; gap:20px;">
             <div class="card" style="padding:20px 22px;">
                 <h3 style="font-size:15px; font-weight:800; color:var(--slate-900); margin:0 0 10px 0;">
-                    <i class="fa-solid fa-circle-info" style="color:#0284c7;"></i> Panduan Kolom Excel
+                    Panduan Kolom Excel
                 </h3>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--slate-700); line-height:1.7;">
-                    <li><strong>Wajib diisi:</strong> <code>nik</code>, <code>nama</code>, <code>alamat</code>, <code>kelurahan</code>.</li>
-                    <li><strong>Opsional:</strong> <code>rt</code>, <code>rw</code>, <code>kecamatan</code>, <code>no_hp</code>, <code>latitude</code>, <code>longitude</code>, <code>catatan</code>.</li>
+                    <li><strong>Wajib diisi:</strong> NIK, nama kepala keluarga/CPBM, alamat, dan kelurahan. Nama kolom tidak harus sama persis dengan template &mdash; variasi seperti <code>NIK Kepala Keluarga</code>, <code>Nama CPBM</code>, <code>Alamat Domisili</code>, dan <code>Nama Kelurahan</code> dikenali otomatis, begitu juga kolom gabungan <code>RT/RW</code>.</li>
+                    <li><strong>Opsional:</strong> <code>rt</code>, <code>rw</code>, <code>kecamatan</code>, <code>no_hp</code>, <code>latitude</code>, <code>longitude</code>, <code>catatan</code>. Kolom ekstra di luar daftar ini diabaikan, dan baris judul di atas header (kop dinas, judul daftar) boleh tetap ada.</li>
                     <li><strong>Format NIK (16 digit):</strong> Pastikan kolom NIK bertipe <strong>Text</strong> di Excel agar tidak berubah menjadi notasi ilmiah (<code>3.274E+15</code>). Gunakan template <code>.xlsx</code> resmi yang sudah otomatis berformat Text.</li>
                     <li><strong>Kecamatan otomatis:</strong> Jika kolom <code>kecamatan</code> dikosongkan, sistem otomatis mengambil kecamatan induk berdasarkan <code>kelurahan</code>.</li>
                 </ul>
@@ -266,7 +264,7 @@
 
             <div class="card" style="padding:20px 22px;">
                 <h3 style="font-size:15px; font-weight:800; color:var(--slate-900); margin:0 0 10px 0;">
-                    <i class="fa-solid fa-map-pin" style="color:#059669;"></i> Daftar Kelurahan Kota Cirebon ({{ $villages->count() }})
+                    Daftar Kelurahan Kota Cirebon ({{ $villages->count() }})
                 </h3>
                 <div style="max-height:210px; overflow-y:auto; font-size:12px; border:1px solid var(--slate-200); border-radius:8px;">
                     <table class="table" style="width:100%; margin:0;">

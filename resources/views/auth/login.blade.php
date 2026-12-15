@@ -1,9 +1,6 @@
 <x-guest-layout>
 
     <div class="auth-header">
-        <div style="width:48px; height:48px; border-radius:12px; background:var(--primary-100); color:var(--primary-700); display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 12px;">
-            <i class="fa-solid fa-lock"></i>
-        </div>
         <h2>Masuk Petugas</h2>
         <p class="muted" style="font-size:13px; margin-top:4px;">
             Sistem Informasi Geografis Teras Rutilahu Kota Cirebon
@@ -29,10 +26,9 @@
                     autofocus
                     autocomplete="username"
                     placeholder="nama@cirebonkab.go.id"
-                    style="padding-left:36px;"
+                    
                 />
-                <i class="fa-solid fa-envelope" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-400);"></i>
-            </div>
+                </div>
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
@@ -55,10 +51,9 @@
                     required
                     autocomplete="current-password"
                     placeholder="••••••••"
-                    style="padding-left:36px;"
+                    
                 />
-                <i class="fa-solid fa-key" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-400);"></i>
-            </div>
+                </div>
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
@@ -72,14 +67,14 @@
 
         <div style="margin-top: 24px;">
             <button type="submit" class="btn primary" style="width:100%; padding:12px; font-size:15px;">
-                <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Sistem
+                Masuk ke Sistem
             </button>
         </div>
     </form>
 
     {{-- DEMO CREDENTIALS HINT --}}
     <div class="demo-credentials">
-        <h6><i class="fa-solid fa-lightbulb text-amber-500"></i> Akun Pengujian Petugas:</h6>
+        <h6>Akun Pengujian Petugas:</h6>
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
             <div><strong>Admin:</strong> <code>admin@cirebon-rtlh.test</code> / <code>password</code></div>
             <div><strong>Surveyor:</strong> <code>surveyor@cirebon-rtlh.test</code> / <code>password</code></div>
@@ -88,7 +83,7 @@
 
     <div style="margin-top:20px; text-align:center;">
         <a href="{{ route('public.home') }}" style="font-size:13px; color:var(--slate-500); text-decoration:none;">
-            <i class="fa-solid fa-arrow-left"></i> Kembali ke Portal Publik
+            Kembali ke Portal Publik
         </a>
     </div>
 

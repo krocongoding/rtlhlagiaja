@@ -10,7 +10,7 @@
 
         <div class="actions">
             <a class="btn primary" href="{{ route('admin.review.index') }}">
-                <i class="fa-solid fa-clipboard-check"></i> Antrian Review
+                Antrian Review
                 @if($submitted > 0)
                     <span class="badge" style="background:#fef3c7; color:#b45309; padding:2px 6px; font-size:11px;">
                         {{ $submitted }}
@@ -18,7 +18,7 @@
                 @endif
             </a>
             <a class="btn" href="{{ route('houses.create') }}">
-                <i class="fa-solid fa-plus"></i> Tambah Data
+                Tambah Data
             </a>
         </div>
     </div>
@@ -26,25 +26,18 @@
     {{-- METRIC CARDS --}}
     <div class="grid3">
         <div class="stat-widget">
-            <div class="stat-widget-icon blue">
-                <i class="fa-solid fa-folder-tree"></i>
-            </div>
             <div class="stat-label">Total Keseluruhan</div>
             <div class="stat">{{ number_format($total) }}</div>
             <div class="stat-desc">Semua status unit rumah</div>
         </div>
 
         <div class="stat-widget" style="{{ $submitted > 0 ? 'border-color:#fde68a; background:#fffbeb;' : '' }}">
-            <div class="stat-widget-icon amber">
-                <i class="fa-solid fa-hourglass-half"></i>
-            </div>
             <div class="stat-label" style="{{ $submitted > 0 ? 'color:#b45309;' : '' }}">Menunggu Review</div>
             <div class="stat" style="{{ $submitted > 0 ? 'color:#b45309;' : '' }}">{{ number_format($submitted) }}</div>
             <div class="stat-desc">
                 @if($submitted > 0)
                     <a href="{{ route('admin.review.index') }}" style="color:#b45309; font-weight:700; text-decoration:none;">
-                        Buka antrian review <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                        Buka antrian review </a>
                 @else
                     Tidak ada antrian pending
                 @endif
@@ -53,8 +46,7 @@
 
         <div class="stat-widget">
             <div class="stat-widget-icon" style="background:var(--slate-100); color:var(--slate-600);">
-                <i class="fa-solid fa-file-pen"></i>
-            </div>
+                </div>
             <div class="stat-label">Draft Surveyor</div>
             <div class="stat">{{ number_format($draft) }}</div>
             <div class="stat-desc">Sedang dilengkapi petugas</div>
@@ -63,27 +55,18 @@
 
     <div class="grid3" style="margin-top:20px;">
         <div class="stat-widget">
-            <div class="stat-widget-icon purple">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
             <div class="stat-label">Verified (Terverifikasi)</div>
             <div class="stat" style="color:#7c3aed;">{{ number_format($verified) }}</div>
             <div class="stat-desc">Siap untuk dipublikasikan ke portal</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon emerald">
-                <i class="fa-solid fa-globe"></i>
-            </div>
             <div class="stat-label">Published (Publik)</div>
             <div class="stat" style="color:#059669;">{{ number_format($published) }}</div>
             <div class="stat-desc">Tampil di Peta GIS & Open Data</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon rose">
-                <i class="fa-solid fa-rotate-left"></i>
-            </div>
             <div class="stat-label">Perlu Revisi</div>
             <div class="stat" style="color:#e11d48;">{{ number_format($revision) }}</div>
             <div class="stat-desc">Dikembalikan ke surveyor lapangan</div>
@@ -97,13 +80,13 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-chart-pie text-emerald-600" style="color:#059669;"></i> Realisasi Bantuan RTLH
+                        Realisasi Bantuan RTLH
                     </h3>
                     <p class="muted" style="font-size:12px; margin-top:2px;">Rasio unit yang telah rampung mendapatkan realisasi bantuan.</p>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
                     <a href="{{ route('houses.map') }}" class="btn small" style="font-size:11.5px;" title="Lihat Peta Sebaran Realisasi">
-                        <i class="fa-solid fa-map-location-dot"></i> Peta Sebaran &rarr;
+                        Peta Sebaran &rarr;
                     </a>
                     <span class="badge" style="background:var(--slate-100); color:var(--slate-700); font-weight:700;">
                         {{ number_format($total) }} Unit
@@ -132,7 +115,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-chart-column text-sky-600" style="color:#0284c7;"></i> Statistik Sebaran per Kelurahan
+                        Statistik Sebaran per Kelurahan
                     </h3>
                     <p class="muted" style="font-size:12px; margin-top:2px;">Kelurahan dengan akumulasi pendataan RTLH terbanyak.</p>
                 </div>
@@ -190,7 +173,6 @@
                     </div>
                 @empty
                     <div style="text-align:center; padding:36px 16px;" class="muted">
-                        <i class="fa-solid fa-circle-check" style="font-size:32px; color:#10b981; margin-bottom:8px; opacity:0.8;"></i>
                         <p style="font-size:13px; margin:0;">Semua pengajuan telah diproses! Tidak ada antrian pending.</p>
                     </div>
                 @endforelse
@@ -224,13 +206,12 @@
                                 <code style="background:var(--slate-100); padding:1px 5px; border-radius:4px; font-size:11px; font-weight:700;">{{ $log->action }}</code>
                             </div>
                             <div class="muted" style="font-size:11px; margin-top:2px;">
-                                <i class="fa-regular fa-clock"></i> {{ $log->created_at->diffForHumans() }}
+                                {{ $log->created_at->diffForHumans() }}
                             </div>
                         </div>
                     </div>
                 @empty
                     <div style="text-align:center; padding:36px 16px;" class="muted">
-                        <i class="fa-solid fa-list-check" style="font-size:32px; color:var(--slate-400); margin-bottom:8px;"></i>
                         <p style="font-size:13px; margin:0;">Belum ada catatan aktivitas tercatat di sistem.</p>
                     </div>
                 @endforelse

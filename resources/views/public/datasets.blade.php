@@ -10,16 +10,16 @@
 
         <div class="actions">
             <a href="{{ route('public.download.rtlh.excel', request()->query()) }}" class="btn primary">
-                <i class="fa-solid fa-file-excel"></i> Unduh Excel (.xlsx)
+                Unduh Excel (.xlsx)
             </a>
             <a href="{{ route('public.download.rtlh', request()->query()) }}" class="btn">
-                <i class="fa-solid fa-file-csv"></i> Unduh CSV
+                Unduh CSV
             </a>
             <a href="{{ route('api.public.rtlh') }}" target="_blank" class="btn">
-                <i class="fa-solid fa-code"></i> GeoJSON API
+                GeoJSON API
             </a>
             <a href="{{ route('public.map') }}" class="btn">
-                <i class="fa-solid fa-map-location-dot"></i> Peta GIS
+                Peta GIS
             </a>
         </div>
     </div>
@@ -40,8 +40,7 @@
                         placeholder="Cari berdasarkan kode RTLH..."
                         style="padding-left:36px;"
                     >
-                    <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-400);"></i>
-                </div>
+                    </div>
 
                 <div style="min-width:200px;">
                     <select name="region_id">
@@ -72,11 +71,11 @@
                 </div>
 
                 <button type="submit" class="btn primary">
-                    <i class="fa-solid fa-magnifying-glass"></i> Cari
+                    Cari
                 </button>
 
                 <a href="{{ route('public.datasets') }}" class="btn">
-                    <i class="fa-solid fa-rotate-left"></i> Reset
+                    Reset
                 </a>
             </div>
         </form>
@@ -96,7 +95,7 @@
 
             <div style="display:flex; align-items:center; gap:8px;">
                 <span class="badge published">
-                    <i class="fa-solid fa-circle-check"></i> Status Terverifikasi
+                    Status Terverifikasi
                 </span>
             </div>
         </div>
@@ -128,7 +127,7 @@
                             </td>
                             <td>
                                 <span class="badge" style="background:var(--slate-100); color:var(--slate-700);">
-                                    <i class="fa-solid fa-location-dot"></i> {{ $house->region?->name ?? '-' }}
+                                    {{ $house->region?->name ?? '-' }}
                                 </span>
                             </td>
                             <td>
@@ -140,17 +139,17 @@
                             </td>
                             <td>
                                 <span class="badge" style="background:#e0f2fe; color:#0369a1;">
-                                    <i class="fa-regular fa-calendar"></i> {{ $house->survey_year ?? '-' }}
+                                    {{ $house->survey_year ?? '-' }}
                                 </span>
                             </td>
                             <td>
                                 <span class="badge published">
-                                    <i class="fa-solid fa-check"></i> {{ ucfirst($house->status) }}
+                                    {{ ucfirst($house->status) }}
                                 </span>
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('public.rtlh.detail', $house) }}" class="btn small primary">
-                                    <i class="fa-solid fa-eye"></i> Detail
+                                    Detail
                                 </a>
                             </td>
                         </tr>
@@ -158,8 +157,7 @@
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 48px 24px;">
                                 <div style="width:56px; height:56px; border-radius:50%; background:var(--slate-100); color:var(--slate-400); display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 14px;">
-                                    <i class="fa-solid fa-magnifying-glass"></i>
-                                </div>
+                                    </div>
                                 <h4 style="font-size:16px; font-weight:700; color:var(--slate-800); margin-bottom:4px;">
                                     Data tidak ditemukan
                                 </h4>
@@ -167,7 +165,7 @@
                                     Tidak ada unit RTLH yang sesuai dengan kata kunci pencarian atau filter yang dipilih.
                                 </p>
                                 <a href="{{ route('public.datasets') }}" class="btn small">
-                                    <i class="fa-solid fa-rotate-left"></i> Reset Filter
+                                    Reset Filter
                                 </a>
                             </td>
                         </tr>

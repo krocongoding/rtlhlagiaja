@@ -10,13 +10,13 @@
 
         <div class="actions">
             <a href="{{ route('public.map') }}" class="btn">
-                <i class="fa-solid fa-map-location-dot"></i> Buka Peta
+                Buka Peta
             </a>
             <a href="{{ route('public.datasets') }}" class="btn">
-                <i class="fa-solid fa-database"></i> Katalog Open Data
+                Katalog Open Data
             </a>
             <a href="{{ route('api.public.statistics') }}" target="_blank" class="btn primary">
-                <i class="fa-solid fa-code"></i> JSON API
+                JSON API
             </a>
         </div>
     </div>
@@ -24,36 +24,24 @@
     {{-- KPI CARDS --}}
     <div class="grid4">
         <div class="stat-widget">
-            <div class="stat-widget-icon emerald">
-                <i class="fa-solid fa-house-circle-check"></i>
-            </div>
             <div class="stat-label">Total RTLH Publik</div>
             <div class="stat">{{ number_format($total) }}</div>
             <div class="stat-desc">Data lolos verifikasi & publish</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon blue">
-                <i class="fa-solid fa-map"></i>
-            </div>
             <div class="stat-label">Cakupan Kecamatan</div>
             <div class="stat">{{ number_format($districtCount) }}</div>
             <div class="stat-desc">Kecamatan administratif</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon amber">
-                <i class="fa-solid fa-city"></i>
-            </div>
             <div class="stat-label">Cakupan Desa</div>
             <div class="stat">{{ number_format($villageCount) }}</div>
             <div class="stat-desc">Desa / kelurahan aktif</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon purple">
-                <i class="fa-solid fa-calendar-days"></i>
-            </div>
             <div class="stat-label">Rentang Periode</div>
             <div class="stat">{{ number_format($yearCount) }} <span style="font-size:16px; font-weight:600; color:var(--slate-500);">Tahun</span></div>
             <div class="stat-desc">Survei berkelanjutan</div>
@@ -67,7 +55,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size:17px; font-weight:800; color:var(--slate-900); margin-bottom:4px;">
-                        <i class="fa-solid fa-chart-column text-emerald-600" style="color:#059669;"></i> Tren RTLH per Tahun Survei
+                        Tren RTLH per Tahun Survei
                     </h3>
                     <p class="muted" style="font-size:13px;">Jumlah unit RTLH terdata berdasarkan tahun pelaksanaan survei.</p>
                 </div>
@@ -83,7 +71,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size:17px; font-weight:800; color:var(--slate-900); margin-bottom:4px;">
-                        <i class="fa-solid fa-chart-bar text-sky-600" style="color:#0284c7;"></i> Sebaran Terbesar per Kecamatan
+                        Sebaran Terbesar per Kecamatan
                     </h3>
                     <p class="muted" style="font-size:13px;">Distribusi unit RTLH pada wilayah kecamatan di Kota Cirebon.</p>
                 </div>
@@ -190,7 +178,7 @@
                 </select>
 
                 <button type="button" class="btn small" onclick="resetVillageFilter()">
-                    <i class="fa-solid fa-rotate-left"></i> Reset
+                    Reset
                 </button>
             </div>
         </div>
@@ -215,7 +203,7 @@
                             </td>
                             <td>
                                 <span class="badge" style="background:var(--slate-100); color:var(--slate-700);">
-                                    <i class="fa-solid fa-location-dot"></i> {{ $village->district_name ?? '-' }}
+                                    {{ $village->district_name ?? '-' }}
                                 </span>
                             </td>
                             <td>

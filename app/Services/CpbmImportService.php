@@ -13,18 +13,32 @@ use RuntimeException;
 
 class CpbmImportService
 {
+    /**
+     * Header names accepted for each field, after normalization (lowercase,
+     * non-alphanumerics become underscores). Real CPBM lists from kelurahan /
+     * dinas rarely use the template wording, so common variants are included:
+     * "Nama CPBM", "NIK Kepala Keluarga", "Nama Kelurahan", "RT/RW", ...
+     */
     private const HEADER_ALIASES = [
-        'nik' => ['nik', 'no_ktp', 'ktp', 'nomor_induk_kependudukan'],
-        'name' => ['nama', 'name', 'nama_lengkap', 'nama_kepala_keluarga', 'kepala_keluarga'],
-        'address' => ['alamat', 'address', 'alamat_lengkap', 'jalan', 'alamat_jalan'],
+        'nik' => ['nik', 'no_ktp', 'ktp', 'nomor_induk_kependudukan', 'nik_kepala_keluarga', 'nik_kk', 'nik_cpbm', 'nik_penerima', 'no_nik', 'nomor_nik', 'nomor_ktp', 'no_ktp_kepala_keluarga'],
+        'name' => ['nama', 'name', 'nama_lengkap', 'nama_kepala_keluarga', 'kepala_keluarga', 'nama_cpbm', 'nama_penerima', 'nama_penerima_bantuan', 'nama_kk', 'nama_kepala_kk', 'nama_warga', 'nama_pemilik_rumah', 'pemilik_rumah', 'nama_kepala_rumah_tangga', 'kepala_rumah_tangga'],
+        'address' => ['alamat', 'address', 'alamat_lengkap', 'jalan', 'alamat_jalan', 'alamat_domisili', 'alamat_rumah', 'alamat_tempat_tinggal', 'domisili'],
         'rt' => ['rt'],
         'rw' => ['rw'],
-        'village' => ['kelurahan', 'desa', 'kelurahan_desa', 'region', 'kode_kelurahan', 'wilayah'],
-        'district' => ['kecamatan', 'district'],
-        'phone' => ['no_hp', 'telepon', 'no_telepon', 'no_telp', 'hp', 'wa', 'whatsapp', 'phone'],
+        'rt_rw' => ['rt_rw', 'rtrw'],
+        'village' => ['kelurahan', 'desa', 'kelurahan_desa', 'desa_kelurahan', 'nama_kelurahan', 'nama_desa', 'kel_desa', 'region', 'kode_kelurahan', 'wilayah'],
+        'district' => ['kecamatan', 'district', 'nama_kecamatan'],
+        'phone' => ['no_hp', 'telepon', 'no_telepon', 'no_telp', 'hp', 'wa', 'whatsapp', 'phone', 'nomor_hp', 'nomor_telepon', 'no_hp_wa', 'nomor_whatsapp', 'handphone', 'no_handphone', 'telp'],
         'latitude' => ['latitude', 'lat'],
         'longitude' => ['longitude', 'lng', 'lon', 'long'],
-        'notes' => ['catatan', 'keterangan', 'notes'],
+        'notes' => ['catatan', 'keterangan', 'notes', 'keterangan_tambahan'],
+    ];
+
+    private const REQUIRED_COLUMNS = [
+        'nik' => 'NIK',
+        'name' => 'Nama Kepala Keluarga',
+        'address' => 'Alamat',
+        'village' => 'Kelurahan',
     ];
 
     public function __construct(private SpreadsheetService $spreadsheet) {}
@@ -43,43 +57,35 @@ class CpbmImportService
     public function analyze(UploadedFile $file, string $duplicateMode = 'update'): array
     {
         $duplicateMode = in_array($duplicateMode, ['update', 'skip'], true) ? $duplicateMode : 'update';
-        $rawRows = $this->spreadsheet->readRows($file);
+        $sheets = $this->spreadsheet->readSheets($file);
 
-        $headerRowIndex = null;
-        $headerMap = [];
+        // Real CPBM files are not always template-shaped: the data may sit on
+        // a later sheet (after a rekap/cover sheet) and below title rows
+        // ("DAFTAR CALON PENERIMA ...", dinas name, year). So scan every sheet
+        // for the row that actually looks like the header instead of assuming
+        // the first non-empty row of the first sheet.
+        $found = $this->findHeader($sheets);
 
-        foreach ($rawRows as $idx => $row) {
-            if ($this->isRowEmpty($row)) {
-                continue;
-            }
-
-            $headerRowIndex = $idx;
-            $headerMap = $this->mapHeaders($row);
-            break;
-        }
-
-        if ($headerRowIndex === null) {
+        if ($found === null) {
             throw new RuntimeException('File tidak berisi data atau semua baris kosong.');
         }
 
-        $requiredColumns = [
-            'nik' => 'NIK',
-            'name' => 'Nama Kepala Keluarga',
-            'address' => 'Alamat',
-            'village' => 'Kelurahan',
-        ];
+        $rawRows = $found['rows'];
+        $headerRowIndex = $found['header_row_index'];
+        $headerMap = $found['header_map'];
 
         $missingHeaders = [];
-        foreach ($requiredColumns as $key => $label) {
+        foreach (self::REQUIRED_COLUMNS as $key => $label) {
             if (! array_key_exists($key, $headerMap)) {
-                $missingHeaders[] = "{$label} ({$key})";
+                $missingHeaders[] = $label;
             }
         }
 
         if (! empty($missingHeaders)) {
             throw new RuntimeException(
-                'Kolom wajib tidak ditemukan pada baris header: ' . implode(', ', $missingHeaders)
-                . '. Pastikan menggunakan template CPBM resmi.'
+                'Kolom wajib tidak ditemukan di file: ' . implode(', ', $missingHeaders)
+                . '. Pastikan file punya kolom NIK, nama kepala keluarga/CPBM, alamat, dan kelurahan '
+                . '(nama kolom boleh beda dari template, mis. "Nama CPBM" atau "Nama Kelurahan").'
             );
         }
 
@@ -88,7 +94,7 @@ class CpbmImportService
 
         for ($i = $headerRowIndex + 1; $i < count($rawRows); $i++) {
             $rawRow = $rawRows[$i];
-            if ($this->isRowEmpty($rawRow)) {
+            if ($this->isRowEmpty($rawRow) || $this->isSkippableRow($rawRow)) {
                 continue;
             }
 
@@ -348,6 +354,101 @@ class CpbmImportService
     }
 
     /**
+     * Find the sheet + row that holds the real header. Scores the first rows
+     * of every sheet by how many required/known columns they map to, so title
+     * rows and rekap sheets lose to the actual data table. A two-row header
+     * (group label row above the column names) is tried as a merged candidate.
+     *
+     * @param  array<int, array{name: string, rows: array<int, array<int, string>>}>  $sheets
+     * @return array{rows: array<int, array<int, string>>, header_row_index: int, header_map: array<string, int>}|null
+     */
+    private function findHeader(array $sheets): ?array
+    {
+        $best = null;
+        $bestScore = null;
+
+        foreach ($sheets as $sheet) {
+            $rows = $sheet['rows'];
+            $scanLimit = min(count($rows), 25);
+
+            for ($i = 0; $i < $scanLimit; $i++) {
+                if ($this->isRowEmpty($rows[$i])) {
+                    continue;
+                }
+
+                $candidates = [
+                    ['map' => $this->mapHeaders($rows[$i]), 'last_row' => $i],
+                ];
+
+                if ($i + 1 < count($rows) && ! $this->isRowEmpty($rows[$i + 1])) {
+                    $merged = [];
+                    $width = max(count($rows[$i]), count($rows[$i + 1]));
+                    for ($c = 0; $c < $width; $c++) {
+                        $merged[] = trim(($rows[$i][$c] ?? '') . ' ' . ($rows[$i + 1][$c] ?? ''));
+                    }
+                    $candidates[] = ['map' => $this->mapHeaders($merged), 'last_row' => $i + 1];
+                }
+
+                foreach ($candidates as $candidate) {
+                    $requiredFound = count(array_intersect_key(self::REQUIRED_COLUMNS, $candidate['map']));
+                    // [required columns, total known columns]; strictly greater
+                    // wins, so ties keep the earliest sheet/row.
+                    $score = [$requiredFound, count($candidate['map'])];
+
+                    if ($bestScore === null || $score > $bestScore) {
+                        $bestScore = $score;
+                        $best = [
+                            'rows' => $rows,
+                            'header_row_index' => $candidate['last_row'],
+                            'header_map' => $candidate['map'],
+                        ];
+                    }
+                }
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * Rows inside the data area that are not warga data: a repeated header row
+     * (common when lists are pasted per kelurahan) or a total/footer row.
+     *
+     * @param  array<int, string>  $row
+     */
+    private function isSkippableRow(array $row): bool
+    {
+        $map = $this->mapHeaders($row);
+        if (count(array_intersect_key(self::REQUIRED_COLUMNS, $map)) >= 3) {
+            return true;
+        }
+
+        foreach ($row as $cell) {
+            $normalized = $this->normalizeHeader((string) $cell);
+            if ($normalized === '') {
+                continue;
+            }
+
+            return in_array($normalized, ['total', 'jumlah', 'grand_total', 'rekap', 'subtotal'], true);
+        }
+
+        return false;
+    }
+
+    private function normalizeHeader(string $rawHeader): string
+    {
+        $normalized = strtolower(trim($rawHeader));
+        // Drop parenthetical notes: "NIK (16 digit)" -> "nik"
+        $normalized = preg_replace('/\([^)]*\)/', ' ', $normalized) ?? '';
+        $normalized = preg_replace('/[^a-z0-9]+/', '_', $normalized) ?? '';
+        $normalized = trim($normalized, '_');
+        // Drop leading numbering: "1. NIK" -> "nik"
+        $normalized = preg_replace('/^\d+_/', '', $normalized) ?? '';
+
+        return $normalized;
+    }
+
+    /**
      * @param  array<int, string>  $headerRow
      * @return array<string, int>
      */
@@ -356,9 +457,7 @@ class CpbmImportService
         $map = [];
 
         foreach ($headerRow as $colIndex => $rawHeader) {
-            $normalized = strtolower(trim((string) $rawHeader));
-            $normalized = preg_replace('/[^a-z0-9]+/', '_', $normalized) ?? '';
-            $normalized = trim($normalized, '_');
+            $normalized = $this->normalizeHeader((string) $rawHeader);
 
             if ($normalized === '') {
                 continue;
@@ -384,16 +483,26 @@ class CpbmImportService
     {
         $get = fn (string $key): string => isset($headerMap[$key]) ? trim((string) ($row[$headerMap[$key]] ?? '')) : '';
 
+        $rt = $this->cleanTextNumeric($get('rt'));
+        $rw = $this->cleanTextNumeric($get('rw'));
+
+        // Combined "RT/RW" column, e.g. "003/005" or "3 - 5".
+        if (($rt === '' || $rw === '') && $get('rt_rw') !== '') {
+            $parts = preg_split('#[/\-]#', $get('rt_rw')) ?: [];
+            $rt = $rt !== '' ? $rt : $this->cleanTextNumeric(trim($parts[0] ?? ''));
+            $rw = $rw !== '' ? $rw : $this->cleanTextNumeric(trim($parts[1] ?? ''));
+        }
+
         return [
             'nik' => $this->cleanTextNumeric($get('nik')),
             'raw_nik' => $get('nik'),
             'name' => $get('name'),
             'address' => $get('address'),
-            'rt' => $this->cleanTextNumeric($get('rt')),
-            'rw' => $this->cleanTextNumeric($get('rw')),
+            'rt' => $rt,
+            'rw' => $rw,
             'district' => $get('district'),
             'village' => $get('village'),
-            'phone' => $this->cleanTextNumeric($get('phone')),
+            'phone' => preg_replace('/[\s\-]+/', '', $this->cleanTextNumeric($get('phone'))) ?? '',
             'latitude' => str_replace(',', '.', $get('latitude')),
             'longitude' => str_replace(',', '.', $get('longitude')),
             'notes' => $get('notes'),

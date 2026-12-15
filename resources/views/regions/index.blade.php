@@ -9,7 +9,7 @@
 
         <div class="actions">
             <a href="{{ route('regions.create') }}" class="btn primary">
-                <i class="fa-solid fa-plus"></i> Tambah Wilayah
+                Tambah Wilayah
             </a>
         </div>
     </x-slot>
@@ -25,14 +25,13 @@
                         placeholder="Cari nama desa..."
                         style="padding-left:36px;"
                     >
-                    <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--slate-400);"></i>
-                </div>
+                    </div>
                 <button type="submit" class="btn primary">
-                    <i class="fa-solid fa-magnifying-glass"></i> Cari Desa
+                    Cari Desa
                 </button>
                 @if(request('search'))
                     <a href="{{ route('regions.index') }}" class="btn">
-                        <i class="fa-solid fa-rotate-left"></i> Reset
+                        Reset
                     </a>
                 @endif
             </div>
@@ -83,17 +82,17 @@
                             </td>
                             <td style="text-align: center;">
                                 <span class="badge" style="background:#dcfce7; color:#15803d; border:1px solid #86efac; font-weight:700;">
-                                    <i class="fa-solid fa-circle-check"></i> {{ number_format($region->realized_count ?? 0) }} Unit
+                                    {{ number_format($region->realized_count ?? 0) }} Unit
                                 </span>
                             </td>
                             <td style="text-align: center;">
                                 <span class="badge" style="background:#fef3c7; color:#b45309; border:1px solid #fde047; font-weight:700;">
-                                    <i class="fa-solid fa-clock"></i> {{ number_format($region->not_realized_count ?? 0) }} Unit
+                                    {{ number_format($region->not_realized_count ?? 0) }} Unit
                                 </span>
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('houses.index', ['region_id' => $region->id]) }}" class="btn small" style="background:#fff; border-color:var(--slate-300); color:var(--slate-700);">
-                                    <i class="fa-solid fa-list-check"></i> Lihat RTLH
+                                    Lihat RTLH
                                 </a>
                             </td>
                         </tr>

@@ -10,7 +10,7 @@
 
         <div class="actions">
             <a class="btn primary large" href="{{ route('surveyor.rtlh.create') }}">
-                <i class="fa-solid fa-plus"></i> Tambah Data RTLH Baru
+                Tambah Data RTLH Baru
             </a>
         </div>
     </div>
@@ -18,7 +18,6 @@
     {{-- ALERT REVISI JIKA ADA --}}
     @if($revision > 0)
         <div class="alert danger" style="border-left: 4px solid #e11d48;">
-            <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
             <div>
                 <strong>Perhatian!</strong> Ada <strong>{{ $revision }}</strong> data rumah yang perlu perbaikan/revisi sesuai catatan Admin verifikator.
                 <a href="{{ route('surveyor.rtlh.index', ['status' => 'revision']) }}" style="color:#991b1b; font-weight:700; text-decoration:underline; margin-left:6px;">
@@ -31,9 +30,6 @@
     {{-- STATS WIDGETS --}}
     <div class="grid3">
         <div class="stat-widget">
-            <div class="stat-widget-icon blue">
-                <i class="fa-solid fa-folder-open"></i>
-            </div>
             <div class="stat-label">Total Data Saya</div>
             <div class="stat">{{ number_format($mine) }}</div>
             <div class="stat-desc">Keseluruhan input saya</div>
@@ -41,17 +37,13 @@
 
         <div class="stat-widget">
             <div class="stat-widget-icon" style="background:var(--slate-100); color:var(--slate-600);">
-                <i class="fa-solid fa-file-pen"></i>
-            </div>
+                </div>
             <div class="stat-label">Draft Disimpan</div>
             <div class="stat">{{ number_format($draft) }}</div>
             <div class="stat-desc">Belum dikirim ke review</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon amber">
-                <i class="fa-solid fa-hourglass-half"></i>
-            </div>
             <div class="stat-label">Menunggu Review</div>
             <div class="stat">{{ number_format($submitted) }}</div>
             <div class="stat-desc">Sedang ditinjau Admin</div>
@@ -61,9 +53,6 @@
     <div class="grid3" style="margin-top:20px;">
         <a href="{{ route('surveyor.rtlh.index', ['status' => 'revision']) }}" style="text-decoration:none; color:inherit; display:block;">
             <div class="stat-widget" style="{{ $revision > 0 ? 'border-color:#fecaca; background:#fff1f2;' : '' }}">
-                <div class="stat-widget-icon rose">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </div>
                 <div class="stat-label" style="{{ $revision > 0 ? 'color:#be123c;' : '' }}">Perlu Revisi</div>
                 <div class="stat" style="{{ $revision > 0 ? 'color:#be123c;' : '' }}">{{ number_format($revision) }}</div>
                 <div class="stat-desc">Perbaikan indikator/foto</div>
@@ -71,18 +60,12 @@
         </a>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon purple">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
             <div class="stat-label">Verified</div>
             <div class="stat" style="color:#7c3aed;">{{ number_format($verified) }}</div>
             <div class="stat-desc">Telah disetujui verifikator</div>
         </div>
 
         <div class="stat-widget">
-            <div class="stat-widget-icon emerald">
-                <i class="fa-solid fa-globe"></i>
-            </div>
             <div class="stat-label">Published</div>
             <div class="stat" style="color:#059669;">{{ number_format($published) }}</div>
             <div class="stat-desc">Tampil di portal publik</div>
@@ -96,7 +79,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-chart-pie text-emerald-600" style="color:#059669;"></i> Realisasi Bantuan Data Saya
+                        Realisasi Bantuan Data Saya
                     </h3>
                     <p class="muted" style="font-size:12px; margin-top:2px;">Perbandingan unit yang sudah dan belum menerima realisasi.</p>
                 </div>
@@ -126,7 +109,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-chart-column text-sky-600" style="color:#0284c7;"></i> Sebaran Realisasi per Kelurahan
+                        Sebaran Realisasi per Kelurahan
                     </h3>
                     <p class="muted" style="font-size:12px; margin-top:2px;">Realisasi unit yang Anda survei di tiap kelurahan.</p>
                 </div>
@@ -158,8 +141,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
                 <div style="display:flex; align-items:center; gap:16px;">
                     <div style="width:48px; height:48px; border-radius:14px; background:#10b981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 10px rgba(16, 185, 129, 0.3);">
-                        <i class="fa-solid fa-file-pen"></i>
-                    </div>
+                        </div>
                     <div>
                         <div style="font-size:12px; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:0.5px;">
                             Lanjutkan Pekerjaan Terakhir
@@ -175,7 +157,7 @@
 
                 <div style="display:flex; gap:10px;">
                     <a href="{{ route('houses.edit', $latestDraft) }}" class="btn primary" style="box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">
-                        <i class="fa-solid fa-arrow-right"></i> Lanjutkan Isi Form
+                        Lanjutkan Isi Form
                     </a>
                 </div>
             </div>
@@ -189,7 +171,7 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid var(--slate-200); background: var(--slate-50); display:flex; justify-content:space-between; align-items:center;">
                 <div>
                     <h3 style="font-size: 15px; font-weight: 800; color: var(--slate-900); margin:0;">
-                        <i class="fa-solid fa-clock-rotate-left text-emerald-600" style="color:#059669;"></i> Survei Terakhir Saya
+                        Survei Terakhir Saya
                     </h3>
                     <p class="muted" style="font-size: 11.5px; margin:2px 0 0 0;">5 data survei yang paling baru Anda perbarui</p>
                 </div>
@@ -229,7 +211,6 @@
                     </div>
                 @empty
                     <div style="text-align:center; padding:32px 16px;" class="muted">
-                        <i class="fa-solid fa-folder-open" style="font-size:28px; opacity:0.6; margin-bottom:6px;"></i>
                         <p style="font-size:12.5px; margin:0;">Belum ada data survei yang diinput.</p>
                     </div>
                 @endforelse
@@ -240,8 +221,7 @@
         <div class="card" style="background: var(--slate-50); border: 1px solid var(--slate-200);">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
                 <div style="width:36px; height:36px; border-radius:10px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:16px;">
-                    <i class="fa-solid fa-compass-drafting"></i>
-                </div>
+                    </div>
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
                         Standar Operasional Survei (SOP)
@@ -259,10 +239,10 @@
 
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <a class="btn primary small" href="{{ route('surveyor.rtlh.create') }}">
-                    <i class="fa-solid fa-circle-plus"></i> Input RTLH Baru
+                    Input RTLH Baru
                 </a>
                 <a class="btn small" href="{{ route('surveyor.rtlh.index') }}">
-                    <i class="fa-solid fa-table-list"></i> Basis Data Saya
+                    Basis Data Saya
                 </a>
             </div>
         </div>

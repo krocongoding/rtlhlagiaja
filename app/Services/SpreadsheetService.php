@@ -16,6 +16,20 @@ class SpreadsheetService
      */
     public function readRows(UploadedFile $file): array
     {
+        $sheets = $this->readSheets($file);
+
+        return $sheets[0]['rows'] ?? [];
+    }
+
+    /**
+     * Read every sheet of an uploaded .xlsx (or the single table of a .csv/.txt),
+     * in workbook order. Importers use this to find the sheet that actually
+     * contains the data instead of assuming it is always the first one.
+     *
+     * @return array<int, array{name: string, rows: array<int, array<int, string>>}>
+     */
+    public function readSheets(UploadedFile $file): array
+    {
         $path = $file->getRealPath();
         if (! $path || ! is_file($path)) {
             throw new RuntimeException('File unggahan tidak dapat dibaca.');
@@ -26,18 +40,30 @@ class SpreadsheetService
         // Detect ZIP magic bytes in case extension is missing/spoofed
         $magic = file_get_contents($path, false, null, 0, 4);
         if ($extension === 'xlsx' || $magic === "PK\x03\x04") {
-            return $this->readXlsx($path);
+            return $this->readXlsxSheets($path);
         }
 
-        return $this->readCsv($path);
+        return [['name' => 'CSV', 'rows' => $this->readCsv($path)]];
     }
 
     /**
-     * Read rows from a .xlsx file on disk.
+     * Read rows from the first sheet of a .xlsx file on disk.
      *
      * @return array<int, array<int, string>>
      */
     public function readXlsx(string $path): array
+    {
+        $sheets = $this->readXlsxSheets($path);
+
+        return $sheets[0]['rows'] ?? [];
+    }
+
+    /**
+     * Read all sheets of a .xlsx file on disk, in workbook order.
+     *
+     * @return array<int, array{name: string, rows: array<int, array<int, string>>}>
+     */
+    public function readXlsxSheets(string $path): array
     {
         $entries = $this->extractZipEntries($path);
 
@@ -46,12 +72,20 @@ class SpreadsheetService
             $sharedStrings = $this->parseSharedStrings($entries['xl/sharedStrings.xml']);
         }
 
-        $sheetEntryName = $this->resolveFirstWorksheetPath($entries);
-        if (! $sheetEntryName || ! isset($entries[$sheetEntryName])) {
-            throw new RuntimeException('Worksheet pertama pada file Excel (.xlsx) tidak ditemukan.');
+        $worksheets = $this->resolveWorksheetPaths($entries);
+        if ($worksheets === []) {
+            throw new RuntimeException('Worksheet pada file Excel (.xlsx) tidak ditemukan.');
         }
 
-        return $this->parseWorksheet($entries[$sheetEntryName], $sharedStrings);
+        $sheets = [];
+        foreach ($worksheets as $worksheet) {
+            $sheets[] = [
+                'name' => $worksheet['name'],
+                'rows' => $this->parseWorksheet($entries[$worksheet['path']], $sharedStrings),
+            ];
+        }
+
+        return $sheets;
     }
 
     /**
@@ -252,9 +286,12 @@ class SpreadsheetService
     }
 
     /**
+     * All worksheets in workbook order, with their sheet names.
+     *
      * @param  array<string, string>  $entries
+     * @return array<int, array{name: string, path: string}>
      */
-    private function resolveFirstWorksheetPath(array $entries): ?string
+    private function resolveWorksheetPaths(array $entries): array
     {
         if (isset($entries['xl/workbook.xml'], $entries['xl/_rels/workbook.xml.rels'])) {
             $workbook = $this->loadXml($entries['xl/workbook.xml']);
@@ -270,16 +307,35 @@ class SpreadsheetService
                 $relMap[$id] = $target;
             }
 
-            if (isset($workbook->sheets->sheet[0])) {
-                $sheetAttr = $workbook->sheets->sheet[0]->attributes('http://schemas.openxmlformats.org/officeDocument/2006/relationships');
+            $worksheets = [];
+            foreach ($workbook->sheets->sheet ?? [] as $sheet) {
+                $sheetAttr = $sheet->attributes('http://schemas.openxmlformats.org/officeDocument/2006/relationships');
                 $rId = (string) ($sheetAttr['id'] ?? '');
-                if ($rId !== '' && isset($relMap[$rId])) {
-                    return $relMap[$rId];
+                if ($rId !== '' && isset($relMap[$rId]) && isset($entries[$relMap[$rId]])) {
+                    $worksheets[] = [
+                        'name' => (string) ($sheet['name'] ?? ''),
+                        'path' => $relMap[$rId],
+                    ];
                 }
+            }
+
+            if ($worksheets !== []) {
+                return $worksheets;
             }
         }
 
-        return isset($entries['xl/worksheets/sheet1.xml']) ? 'xl/worksheets/sheet1.xml' : null;
+        // Fallback: every worksheet part present in the archive, in name order.
+        $paths = array_values(array_filter(
+            array_keys($entries),
+            fn (string $name) => (bool) preg_match('#^xl/worksheets/sheet\d+\.xml$#', $name)
+        ));
+        sort($paths, SORT_NATURAL);
+
+        return array_map(
+            fn (string $path, int $i) => ['name' => 'Sheet' . ($i + 1), 'path' => $path],
+            $paths,
+            array_keys($paths)
+        );
     }
 
     /**

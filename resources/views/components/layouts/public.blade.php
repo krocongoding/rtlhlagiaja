@@ -55,25 +55,21 @@
             {{-- CENTER: PUBLIC NAVIGATION LINKS --}}
             <nav class="nav-center">
                 <a href="{{ route('public.home') }}" class="lapa-nav-link {{ request()->routeIs('public.home') ? 'active' : '' }}">
-                    <i class="fa-solid fa-house" style="font-size:12px; opacity:0.8;"></i>
                     <span>Beranda</span>
                 </a>
 
                 {{-- Dropdown: WebGIS --}}
                 <div class="lapa-dropdown">
                     <a href="{{ route('public.map') }}" class="lapa-nav-link {{ request()->routeIs('public.map') ? 'active' : '' }}">
-                        <i class="fa-solid fa-map-location-dot" style="font-size:12px; opacity:0.8;"></i>
                         <span>WebGIS</span>
                     </a>
                 </div>
 
                 <a href="{{ route('public.statistics') }}" class="lapa-nav-link {{ request()->routeIs('public.statistics') ? 'active' : '' }}">
-                    <i class="fa-solid fa-chart-pie" style="font-size:12px; opacity:0.8;"></i>
                     <span>Statistik</span>
                 </a>
 
                 <a href="{{ route('public.datasets') }}" class="lapa-nav-link {{ request()->routeIs('public.datasets') ? 'active' : '' }}">
-                    <i class="fa-solid fa-database" style="font-size:12px; opacity:0.8;"></i>
                     <span>Unduh CSV</span>
                 </a>
             </nav>
@@ -84,13 +80,10 @@
                 {{-- CTA: MASUK PETUGAS ATAU KE WORKSPACE --}}
                 @auth
                     <a href="{{ route('dashboard') }}" class="lapa-btn-workspace" title="Masuk ke Panel Pengelolaan Petugas">
-                        <i class="fa-solid fa-gauge-high"></i>
                         <span>Ke Workspace</span>
-                        <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
-                    </a>
+                        </a>
                 @else
                     <a href="{{ route('login') }}" class="lapa-btn-signin" title="Login untuk Petugas Surveyor dan Admin">
-                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
                         <span>Masuk Petugas</span>
                     </a>
                 @endauth
@@ -111,31 +104,31 @@
         {{-- MOBILE COLLAPSIBLE DROPDOWN MENU FOR PUBLIC --}}
         <div id="lapaMobileMenu" class="lapa-mobile-menu">
             <a href="{{ route('public.home') }}" class="lapa-mobile-link {{ request()->routeIs('public.home') ? 'active' : '' }}">
-                <i class="fa-solid fa-house"></i> Beranda Publik
+                Beranda Publik
             </a>
             <a href="{{ route('public.map') }}" class="lapa-mobile-link {{ request()->routeIs('public.map') ? 'active' : '' }}">
-                <i class="fa-solid fa-map-location-dot"></i> Peta WebGIS Tematik
+                Peta WebGIS Tematik
             </a>
             <a href="{{ route('public.map') }}#heatmap" class="lapa-mobile-link">
-                <i class="fa-solid fa-fire-flame-curved"></i> Heatmap Kerentanan
+                Heatmap Kerentanan
             </a>
             <a href="{{ route('public.statistics') }}" class="lapa-mobile-link {{ request()->routeIs('public.statistics') ? 'active' : '' }}">
-                <i class="fa-solid fa-chart-pie"></i> Statistik & Grafik
+                Statistik & Grafik
             </a>
             <a href="{{ route('public.datasets') }}" class="lapa-mobile-link {{ request()->routeIs('public.datasets') ? 'active' : '' }}">
-                <i class="fa-solid fa-database"></i> Katalog Open Data
+                Katalog Open Data
             </a>
 
             @auth
                 <div style="padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); margin-top:8px;">
                     <a href="{{ route('dashboard') }}" class="lapa-btn-workspace" style="width:100%; justify-content:center;">
-                        <i class="fa-solid fa-gauge-high"></i> Buka Workspace Petugas
+                        Buka Workspace Petugas
                     </a>
                 </div>
             @else
                 <div style="padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); margin-top:8px;">
                     <a href="{{ route('login') }}" class="lapa-btn-signin" style="width:100%; justify-content:center;">
-                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk Petugas
+                        Masuk Petugas
                     </a>
                 </div>
             @endauth
@@ -147,21 +140,18 @@
         {{-- FLASH MESSAGES --}}
         @if(session('ok') || session('success'))
             <div class="alert ok" style="margin-top:16px;">
-                <i class="fa-solid fa-circle-check fa-lg"></i>
                 <div>{{ session('ok') ?? session('success') }}</div>
             </div>
         @endif
 
         @if(session('error') || session('err'))
             <div class="alert err" style="margin-top:16px;">
-                <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
                 <div>{{ session('error') ?? session('err') }}</div>
             </div>
         @endif
 
         @if(session('status'))
             <div class="alert info" style="margin-top:16px;">
-                <i class="fa-solid fa-circle-info fa-lg"></i>
                 <div>{{ session('status') }}</div>
             </div>
         @endif

@@ -2514,3 +2514,107 @@ html.dark .gov-notif-footer {
   background: #0f172a;
   border-color: rgba(255, 255, 255, 0.08);
 }
+
+/* ============================================================
+   DESIGN CLEANUP — calmer, more institutional look
+   Less decoration: no dot pattern, no glow, flatter cards and
+   buttons, smaller radii, muted remaining icons. Decorative
+   icons were removed from the main views; the icons that stay
+   are functional (menu, theme, chevrons, map controls).
+   ============================================================ */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-xl: 0 8px 20px rgba(15, 23, 42, 0.08);
+  --shadow-glow: none;
+}
+
+body {
+  background-image: none;
+}
+
+h1, h2, h3, .hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.hero h1 span.gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary-700);
+}
+
+.hero-glow,
+.hero-stats-card::after {
+  display: none;
+}
+
+.hero-stats-card {
+  background: var(--slate-900);
+  box-shadow: var(--shadow-md);
+}
+
+.card,
+.stat-widget {
+  box-shadow: none;
+}
+
+.card:hover,
+.stat-widget:hover {
+  box-shadow: var(--shadow-sm);
+  transform: none;
+}
+
+.card-hoverable:hover {
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+.btn {
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.btn.primary,
+.btn.dark,
+.btn.danger {
+  background-image: none;
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Remaining icons read as quiet UI glyphs, not decoration. */
+.fa-solid, .fa-regular, .fa-brands {
+  font-size: 0.92em;
+  opacity: 0.8;
+}
+
+.stat-widget-icon {
+  background: var(--slate-100) !important;
+  color: var(--slate-600) !important;
+}
+
+table th {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn.primary {
+  background: var(--primary-700);
+  border-color: var(--primary-700);
+}
+
+.btn.primary:hover {
+  background: var(--primary-800);
+  transform: none;
+}

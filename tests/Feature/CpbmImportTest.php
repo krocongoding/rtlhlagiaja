@@ -188,3 +188,71 @@ test('import supports semicolon csv and skip duplicate mode', function () {
         @unlink($tempPath);
     }
 });
+
+test('import accepts dinas-style excel: rekap sheet first, title rows, alias headers, combined rt/rw', function () {
+    $spreadsheet = app(SpreadsheetService::class);
+    $xlsxBinary = $spreadsheet->buildXlsx([
+        [
+            'name' => 'Rekap',
+            'rows' => [
+                ['REKAP CPBM RTLH'],
+                ['Kecamatan', 'Kelurahan', 'Jumlah CPBM'],
+                ['Kejaksan', 'KESENDEN', '2'],
+            ],
+        ],
+        [
+            'name' => 'Data CPBM',
+            'rows' => [
+                ['DAFTAR CALON PENERIMA BANTUAN MANFAAT (CPBM) RTLH'],
+                ['Dinas Perumahan Rakyat dan Kawasan Permukiman Kota Cirebon - Tahun 2026'],
+                [''],
+                ['No', 'NIK Kepala Keluarga', 'Nama CPBM', 'Alamat Domisili', 'RT/RW', 'Nama Kecamatan', 'Nama Kelurahan', 'No. HP/WA', 'Tahun Usulan'],
+                ['1', '3274019988770001', 'Warga Format Dinas', 'Jl. Fiktif No. 1', '003/005', 'Kejaksan', 'KESENDEN', '081200001111', '2026'],
+                ['2', '3274019988770002', 'Warga Kedua', 'Jl. Fiktif No. 2', '001/002', 'Kec. Kejaksan', 'Kel. Sukapura', '', '2026'],
+                ['Jumlah', '', '2 CPBM', '', '', '', '', '', ''],
+            ],
+            'textColumns' => [1, 4, 7],
+        ],
+    ]);
+
+    $tempPath = tempnam(sys_get_temp_dir(), 'cpbm_dinas_') . '.xlsx';
+    file_put_contents($tempPath, $xlsxBinary);
+
+    try {
+        $file = new UploadedFile(
+            $tempPath,
+            'daftar_cpbm_dinas.xlsx',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            null,
+            true
+        );
+
+        $res = $this->actingAs($this->admin)
+            ->post(route('cpbm.import.store'), [
+                'excel_file' => $file,
+                'duplicate_mode' => 'update',
+            ]);
+
+        $res->assertRedirect(route('cpbm.index'))
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('cpbms', [
+            'nik' => '3274019988770001',
+            'name' => 'Warga Format Dinas',
+            'rt' => '003',
+            'rw' => '005',
+            'region_id' => $this->villageKesenden->id,
+            'district_id' => $this->district->id,
+        ]);
+
+        $this->assertDatabaseHas('cpbms', [
+            'nik' => '3274019988770002',
+            'name' => 'Warga Kedua',
+            'rt' => '001',
+            'rw' => '002',
+            'region_id' => $this->villageSukapura->id,
+        ]);
+    } finally {
+        @unlink($tempPath);
+    }
+});
