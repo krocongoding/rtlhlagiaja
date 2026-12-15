@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CpbmController;
+use App\Http\Controllers\CpbmDuplicateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\HouseAssessmentController;
@@ -156,6 +157,15 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/cpbm/template/csv', [CpbmController::class, 'downloadCsvTemplate'])
             ->name('cpbm.template.csv');
+
+        Route::get('/cpbm/duplicates', [CpbmDuplicateController::class, 'index'])
+            ->name('cpbm.duplicates');
+
+        Route::post('/cpbm/duplicates/merge', [CpbmDuplicateController::class, 'merge'])
+            ->name('cpbm.duplicates.merge');
+
+        Route::post('/cpbm/duplicates/ignore', [CpbmDuplicateController::class, 'ignore'])
+            ->name('cpbm.duplicates.ignore');
 
         Route::resource('cpbm', CpbmController::class);
     });

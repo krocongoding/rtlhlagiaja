@@ -13,6 +13,9 @@
                 <i class="fa-solid fa-file-excel"></i>
                 <span>Import Excel / CSV</span>
             </a>
+            <a href="{{ route('cpbm.duplicates') }}" class="btn" style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
+                <span>Cek Duplikat</span>
+            </a>
             <button type="button" class="btn primary" onclick="openCpbmModal()" style="display:inline-flex; align-items:center; gap:6px;">
                 <span>+ Input CPBM Baru</span>
             </button>
