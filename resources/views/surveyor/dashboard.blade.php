@@ -140,8 +140,6 @@
         <div class="card" style="margin-top: 24px; padding: 20px 24px; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #86efac; border-radius: var(--radius-xl);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
                 <div style="display:flex; align-items:center; gap:16px;">
-                    <div style="width:48px; height:48px; border-radius:14px; background:#10b981; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 4px 10px rgba(16, 185, 129, 0.3);">
-                        </div>
                     <div>
                         <div style="font-size:12px; font-weight:800; color:#047857; text-transform:uppercase; letter-spacing:0.5px;">
                             Lanjutkan Pekerjaan Terakhir
@@ -220,8 +218,6 @@
         {{-- SOP & PANDUAN TEKNIS --}}
         <div class="card" style="background: var(--slate-50); border: 1px solid var(--slate-200);">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:16px;">
-                    </div>
                 <div>
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900); margin:0;">
                         Standar Operasional Survei (SOP)

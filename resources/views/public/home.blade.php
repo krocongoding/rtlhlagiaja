@@ -107,32 +107,24 @@
 
         <div class="grid4">
             <div style="text-align: center; position: relative;">
-                <div style="width: 56px; height: 56px; border-radius: 16px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);">
-                    </div>
                 <div style="font-size: 12px; font-weight: 800; color: #0284c7; margin-bottom: 4px;">TAHAP 1</div>
                 <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--slate-900);">Survei Lapangan</h4>
                 <p class="muted" style="font-size: 13px;">Surveyor mendatangi lokasi, mengambil titik koordinat GPS, foto, dan input kondisi fisik.</p>
             </div>
 
             <div style="text-align: center; position: relative;">
-                <div style="width: 56px; height: 56px; border-radius: 16px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);">
-                    </div>
                 <div style="font-size: 12px; font-weight: 800; color: #d97706; margin-bottom: 4px;">TAHAP 2</div>
                 <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--slate-900);">Verifikasi Admin</h4>
                 <p class="muted" style="font-size: 13px;">Pemeriksaan kelengkapan dokumen administratif, indikator kerusakan, dan validasi data.</p>
             </div>
 
             <div style="text-align: center; position: relative;">
-                <div style="width: 56px; height: 56px; border-radius: 16px; background: var(--primary-100); color: var(--primary-700); display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);">
-                    </div>
                 <div style="font-size: 12px; font-weight: 800; color: var(--primary-700); margin-bottom: 4px;">TAHAP 3</div>
                 <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--slate-900);">Publikasi Spasial</h4>
                 <p class="muted" style="font-size: 13px;">Data yang lolos verifikasi diterbitkan ke peta publik dan katalog open data Kota Cirebon.</p>
             </div>
 
             <div style="text-align: center; position: relative;">
-                <div style="width: 56px; height: 56px; border-radius: 16px; background: #ede9fe; color: #7c3aed; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);">
-                    </div>
                 <div style="font-size: 12px; font-weight: 800; color: #7c3aed; margin-bottom: 4px;">TAHAP 4</div>
                 <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--slate-900);">Program Bantuan</h4>
                 <p class="muted" style="font-size: 13px;">Rujukan utama bagi instansi pemerintah, CSR, dan lembaga sosial untuk penyaluran bantuan.</p>

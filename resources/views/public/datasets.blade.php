@@ -156,8 +156,6 @@
                     @empty
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 48px 24px;">
-                                <div style="width:56px; height:56px; border-radius:50%; background:var(--slate-100); color:var(--slate-400); display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 14px;">
-                                    </div>
                                 <h4 style="font-size:16px; font-weight:700; color:var(--slate-800); margin-bottom:4px;">
                                     Data tidak ditemukan
                                 </h4>
