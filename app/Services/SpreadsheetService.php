@@ -652,6 +652,7 @@ class SpreadsheetService
     private function buildWorksheetXml(array $rows, array $textColumns = []): string
     {
         $textColMap = array_flip($textColumns);
+        $colWidths = [];
         $rowsXml = '';
 
         foreach ($rows as $rowIdx => $row) {
@@ -659,6 +660,10 @@ class SpreadsheetService
             $cellsXml = '';
 
             foreach (array_values($row) as $colIdx => $cell) {
+                $val = (string) ($cell ?? '');
+                $len = mb_strlen($val);
+                $colWidths[$colIdx] = max($colWidths[$colIdx] ?? 10, min($len + 4, 42));
+
                 $ref = $this->columnLettersFromIndex($colIdx) . $excelRow;
                 $styleAttr = '';
                 if ($rowIdx === 0) {
@@ -667,7 +672,6 @@ class SpreadsheetService
                     $styleAttr = ' s="2"';
                 }
 
-                $val = (string) ($cell ?? '');
                 $escaped = htmlspecialchars($val, ENT_XML1 | ENT_QUOTES, 'UTF-8');
                 $preserve = ($val !== trim($val)) ? ' xml:space="preserve"' : '';
 
@@ -677,8 +681,19 @@ class SpreadsheetService
             $rowsXml .= '<row r="' . $excelRow . '">' . $cellsXml . '</row>';
         }
 
+        $colsXml = '';
+        if (! empty($colWidths)) {
+            $colsXml = '<cols>';
+            foreach ($colWidths as $colIdx => $width) {
+                $colNum = $colIdx + 1;
+                $colsXml .= '<col min="' . $colNum . '" max="' . $colNum . '" width="' . $width . '" customWidth="1"/>';
+            }
+            $colsXml .= '</cols>';
+        }
+
         return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             . '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            . $colsXml
             . '<sheetData>' . $rowsXml . '</sheetData>'
             . '</worksheet>';
     }

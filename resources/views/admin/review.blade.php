@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                MODUL REVIEW & APPROVAL
-            </div>
             <h1>Antrian Review & Publikasi RTLH</h1>
             <p class="muted">
                 Verifikasi keabsahan data lapangan dari surveyor sebelum dipublikasikan ke portal geospasial publik.

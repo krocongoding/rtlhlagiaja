@@ -112,9 +112,6 @@
     {{-- ALUR KERJA PENANGANAN RTLH --}}
     <section class="card" style="margin-top: 40px; padding: 36px;">
         <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
-            <div class="kicker" style="margin-bottom: 10px;">
-                <i class="fa-solid fa-diagram-project"></i> TATA KELOLA DATA
-            </div>
             <h2 style="font-size: 26px; font-weight: 800; color: var(--slate-900);">
                 Alur Pendataan & Publikasi RTLH
             </h2>
@@ -163,9 +160,6 @@
     {{-- CITIZEN FAQ SECTION --}}
     <section class="card" style="margin-top: 40px; padding: 36px;">
         <div style="text-align: center; max-width: 680px; margin: 0 auto 32px;">
-            <div class="kicker" style="margin-bottom: 8px;">
-                <i class="fa-solid fa-circle-question"></i> INFORMASI & BANTUAN
-            </div>
             <h2 style="font-size: 26px; font-weight: 800; color: var(--slate-900);">
                 Pertanyaan yang Sering Diajukan (FAQ)
             </h2>

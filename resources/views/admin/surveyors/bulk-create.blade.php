@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-users-medical"></i> MANAJEMEN PETUGAS LAPANGAN
-            </div>
             <h1>Tambah Surveyor Banyak Sekaligus (Bulk)</h1>
             <p class="muted">
                 Daftarkan banyak akun surveyor sekaligus dengan mengunggah file CSV atau menempelkan (copy-paste) daftar teks baris.

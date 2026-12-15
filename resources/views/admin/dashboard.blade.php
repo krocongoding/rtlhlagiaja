@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                ADMINISTRATOR WORKSPACE
-            </div>
             <h1>Command Center RTLH</h1>
             <p class="muted">
                 Monitoring status integrasi data survei lapangan, proses review verifikasi, dan kontrol publikasi portal.

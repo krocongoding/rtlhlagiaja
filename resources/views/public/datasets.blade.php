@@ -9,8 +9,11 @@
         </div>
 
         <div class="actions">
-            <a href="{{ route('public.download.rtlh', request()->query()) }}" class="btn primary">
-                <i class="fa-solid fa-file-csv"></i> Unduh CSV Terfilter
+            <a href="{{ route('public.download.rtlh.excel', request()->query()) }}" class="btn primary">
+                <i class="fa-solid fa-file-excel"></i> Unduh Excel (.xlsx)
+            </a>
+            <a href="{{ route('public.download.rtlh', request()->query()) }}" class="btn">
+                <i class="fa-solid fa-file-csv"></i> Unduh CSV
             </a>
             <a href="{{ route('api.public.rtlh') }}" target="_blank" class="btn">
                 <i class="fa-solid fa-code"></i> GeoJSON API

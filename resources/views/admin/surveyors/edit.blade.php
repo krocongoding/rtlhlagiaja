@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-user-pen"></i> MANAJEMEN PETUGAS LAPANGAN
-            </div>
             <h1>Edit Data Surveyor</h1>
             <p class="muted">
                 Perbarui informasi akun, status keaktifan, atau kata sandi untuk <strong>{{ $surveyor->name }}</strong> (ID: #{{ $surveyor->id }}).

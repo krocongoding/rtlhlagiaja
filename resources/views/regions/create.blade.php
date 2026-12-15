@@ -1,9 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-map-pin"></i> DATA MASTER
-            </div>
             <h1>Tambah Wilayah Baru</h1>
             <p class="muted">
                 Daftarkan kecamatan atau desa/kelurahan baru ke dalam sistem.

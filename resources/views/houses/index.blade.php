@@ -1,9 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                BASIS DATA INTERNAL
-            </div>
             <h1>Manajemen Data RTLH</h1>
             <p class="muted">
                 Daftar lengkap rumah tidak layak huni Kota Cirebon beserta status verifikasi dan survei.

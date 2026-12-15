@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                IMPORT DATA MASSAL CPBM
-            </div>
             <h1>Import Data Calon Penerima Bantuan (CPBM)</h1>
             <p class="muted">
                 Unggah file Microsoft Excel (<code>.xlsx</code>) atau <code>.csv</code> untuk mengisi dan memperbarui banyak data CPBM sekaligus tanpa input satu per satu.

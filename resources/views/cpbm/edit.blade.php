@@ -2,7 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">PERBARUI DATA</div>
             <h1>Edit Data CPBM — {{ $cpbm->name }}</h1>
             <p class="muted">
                 Perbarui identitas calon penerima bantuan. Perubahan ini akan otomatis memperbarui informasi dasar rumah terkait.

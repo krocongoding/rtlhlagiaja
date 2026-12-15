@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-user-plus"></i> MANAJEMEN PETUGAS LAPANGAN
-            </div>
             <h1>Tambah Surveyor Baru</h1>
             <p class="muted">
                 Daftarkan akun petugas baru yang bertugas mengumpulkan & menginput data rumah tidak layak huni di lapangan.

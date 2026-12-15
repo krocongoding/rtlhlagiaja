@@ -96,9 +96,6 @@
 
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-earth-asia"></i> SISTEM INFORMASI GEOGRAFIS (GIS) PETUGAS
-            </div>
             <h1>Peta Sebaran & Realisasi RTLH Kota Cirebon</h1>
             <p class="muted">
                 Visualisasi spasial data survei fisik hunian untuk memantau rumah yang <strong>Sudah Terealisasi</strong> dan <strong>Belum Terealisasi</strong>.

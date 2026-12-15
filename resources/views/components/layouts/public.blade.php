@@ -198,6 +198,7 @@
                     <ul>
                         <li><a href="{{ route('api.public.rtlh') }}" target="_blank">RTLH GeoJSON API</a></li>
                         <li><a href="{{ route('api.public.statistics') }}" target="_blank">Statistik JSON API</a></li>
+                        <li><a href="{{ route('public.download.rtlh.excel') }}">Download Excel (.xlsx) RTLH</a></li>
                         <li><a href="{{ route('public.download.rtlh') }}">Download CSV RTLH</a></li>
                         <li><a href="{{ route('public.viewer') }}">Panduan Pengguna</a></li>
                     </ul>

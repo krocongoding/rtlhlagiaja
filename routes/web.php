@@ -52,6 +52,9 @@ Route::get('/rtlh/{house}', [PublicController::class, 'detail'])
 Route::get('/download/rtlh.csv', [DownloadController::class, 'csv'])
     ->name('public.download.rtlh');
 
+Route::get('/download/rtlh.xlsx', [DownloadController::class, 'excel'])
+    ->name('public.download.rtlh.excel');
+
 
 /*
 |--------------------------------------------------------------------------

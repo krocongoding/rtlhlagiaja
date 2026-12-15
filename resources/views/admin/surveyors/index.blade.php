@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-users-gear"></i> MANAJEMEN PETUGAS LAPANGAN
-            </div>
             <h1>Kelola & Monitoring Surveyor</h1>
             <p class="muted">
                 Daftar lengkap petugas surveyor lapangan, status keaktifan akun, serta ringkasan riwayat data RTLH yang telah diinput.

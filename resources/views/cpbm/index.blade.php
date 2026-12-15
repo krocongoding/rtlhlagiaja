@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                KEPENDUDUKAN & CALON PENERIMA BANTUAN
-            </div>
             <h1>Basis Data Calon Penerima Bantuan (CPBM)</h1>
             <p class="muted">
                 Daftar warga calon penerima bantuan perbaikan RTLH. Lakukan pendaftaran CPBM di sini sebelum mengisi data survei fisik rumah.

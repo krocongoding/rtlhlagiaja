@@ -145,9 +145,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                {{ strtoupper($panel ?? 'FORMULIR') }} &bull; FORM SURVEI KONDISI RUMAH
-            </div>
             <h1>{{ $house->exists ? 'Edit Data RTLH' : 'Tambah Data RTLH Baru' }}</h1>
             <p class="muted">
                 Pilih atau cari calon penerima bantuan (CPBM), lalu lengkapi kondisi fisik rumah, utilitas, sanitasi, foto, dan berkas dalam satu formulir utuh.

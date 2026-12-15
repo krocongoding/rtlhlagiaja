@@ -2,9 +2,6 @@
     <x-slot name="header">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; width:100%;">
             <div>
-                <div class="kicker">
-                    EVALUASI & ASSESSMENT RTLH
-                </div>
                 <h1 style="font-size:28px; font-weight:800; color:var(--slate-900); margin:0;">
                     Assessment RTLH — {{ $house->house_code }}
                 </h1>

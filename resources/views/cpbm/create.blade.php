@@ -2,7 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">PENDAFTARAN WARGA</div>
             <h1>Tambah Calon Penerima Bantuan (CPBM) Baru</h1>
             <p class="muted">
                 Daftarkan data warga calon penerima bantuan perbaikan rumah sebelum dilakukan penilaian kondisi fisik.

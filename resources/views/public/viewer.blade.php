@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-eye"></i> PANDUAN PENGGUNA
-            </div>
             <h1>Workspace Viewer & Eksplorasi Publik</h1>
             <p class="muted">
                 Akses terbuka bagi masyarakat, akademisi, dan instansi untuk menjelajahi data Rumah Tidak Layak Huni di Kota Cirebon.

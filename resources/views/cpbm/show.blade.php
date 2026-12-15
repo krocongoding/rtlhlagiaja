@@ -2,7 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">DETAIL CALON PENERIMA BANTUAN</div>
             <h1>{{ $cpbm->name }}</h1>
             <p class="muted">
                 NIK: <strong style="font-family:monospace;">{{ $cpbm->nik }}</strong> &bull; Terdaftar di {{ $cpbm->region?->name ?? '-' }}, Kec. {{ $cpbm->district?->name ?? '-' }}

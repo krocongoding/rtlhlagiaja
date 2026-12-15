@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-clock-rotate-left"></i> LOG HISTORY & DETAIL SURVEYOR
-            </div>
             <h1>Log History & Detail Pekerjaan</h1>
             <p class="muted">
                 Monitoring menyeluruh hasil survei RTLH dan riwayat aktivitas pekerjaan <strong>{{ $surveyor->name }}</strong> (ID Petugas: #{{ $surveyor->id }}).

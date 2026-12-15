@@ -1,9 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                KONDISI FISIK & ARSITEKTUR
-            </div>
             <h1>Kondisi Fisik Rumah — {{ $house->house_code }}</h1>
             <p class="muted">
                 Input dan perbarui data komponen struktural, dinding, lantai, plafon, dan atap rumah. Penilaian skor akan dihitung secara otomatis.

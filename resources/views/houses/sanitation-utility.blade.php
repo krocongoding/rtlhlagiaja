@@ -1,9 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                SANITASI & UTILITAS
-            </div>
             <h1>Sanitasi & Utilitas — {{ $house->house_code }}</h1>
             <p class="muted">
                 Kelola informasi sumber air minum, fasilitas jamban keluarga, dan penerangan rumah.

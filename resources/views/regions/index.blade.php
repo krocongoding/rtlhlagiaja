@@ -1,9 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <div class="kicker">
-                <i class="fa-solid fa-map-pin"></i> DATA MASTER
-            </div>
             <h1>Wilayah Administratif</h1>
             <p class="muted">
                 Daftar kecamatan dan kelurahan di lingkungan Pemerintah Kota Cirebon.

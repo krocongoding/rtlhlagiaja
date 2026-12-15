@@ -652,37 +652,6 @@ body {
   pointer-events: none;
 }
 
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--primary-700);
-  background: var(--primary-100);
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--primary-200);
-  margin-bottom: 16px;
-}
-
-[data-theme="dark"] .kicker {
-  color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.kicker-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary-500);
-  box-shadow: 0 0 8px var(--primary-500);
-  animation: pulse 2s infinite;
-}
-
 .hero h1 {
   font-size: 46px;
   font-weight: 800;
@@ -1710,13 +1679,6 @@ html.dark .alert.info {
   background: rgba(2,132,199,0.15);
   border-color: rgba(2,132,199,0.3);
   color: #7dd3fc;
-}
-
-/* Hero kicker */
-html.dark .kicker {
-  color: #6ee7b7;
-  background: rgba(16,185,129,0.15);
-  border-color: rgba(16,185,129,0.3);
 }
 
 /* Map popup */

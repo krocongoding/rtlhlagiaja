@@ -2,9 +2,6 @@
 
     <div class="pagehead">
         <div>
-            <div class="kicker">
-                WORKSPACE SURVEYOR LAPANGAN
-            </div>
             <h1>Field Workspace</h1>
             <p class="muted">
                 Pendataan terstandar RTLH, input indikator fisik bangunan, titik GPS, dan pengiriman verifikasi ke Dinas.
