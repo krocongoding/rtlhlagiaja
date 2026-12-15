@@ -38,7 +38,7 @@
                     <label style="display:block; font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
                         NIK (16 Digit) <span style="color:#ef4444;">*</span>
                     </label>
-                    <input type="text" name="nik" value="{{ old('nik', $cpbm->nik) }}" required maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
+                    <input type="text" name="nik" value="{{ old('nik', $cpbm->nik) }}" maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
                 </div>
 
                 <div>
@@ -53,7 +53,7 @@
                 <label style="display:block; font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
                     Alamat Lengkap (Nama Jalan / Blok) <span style="color:#ef4444;">*</span>
                 </label>
-                <input type="text" name="address" value="{{ old('address', $cpbm->address) }}" required placeholder="Contoh: Jl. Diponegoro Gang Melati Blok Cempaka" style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
+                <input type="text" name="address" value="{{ old('address', $cpbm->address) }}" placeholder="Contoh: Jl. Diponegoro Gang Melati Blok Cempaka" style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px;">
@@ -78,7 +78,7 @@
                     <label style="display:block; font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
                         Kecamatan <span style="color:#ef4444;">*</span>
                     </label>
-                    <select name="district_id" id="editDistrictSelect" onchange="updateVillages(this.value)" required style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
+                    <select name="district_id" id="editDistrictSelect" onchange="updateVillages(this.value)" style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
                         <option value="">Pilih Kecamatan</option>
                         @foreach($districts as $d)
                             <option value="{{ $d->id }}" {{ old('district_id', $cpbm->district_id) == $d->id ? 'selected' : '' }}>{{ $d->name }}</option>
@@ -90,7 +90,7 @@
                     <label style="display:block; font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
                         Kelurahan <span style="color:#ef4444;">*</span>
                     </label>
-                    <select name="region_id" id="editVillageSelect" required style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
+                    <select name="region_id" id="editVillageSelect" style="width:100%; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
                         <option value="">Pilih Kelurahan</option>
                         @foreach($villages as $v)
                             <option value="{{ $v->id }}" data-parent="{{ $v->parent_id }}" {{ old('region_id', $cpbm->region_id) == $v->id ? 'selected' : '' }}>{{ $v->name }}</option>

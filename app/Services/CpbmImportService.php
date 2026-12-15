@@ -34,7 +34,13 @@ class CpbmImportService
         'notes' => ['catatan', 'keterangan', 'notes', 'keterangan_tambahan'],
     ];
 
-    private const REQUIRED_COLUMNS = [
+    /**
+     * Columns that make a row look like a CPBM header. Used only to score
+     * header candidates — none of them is individually required. A file is
+     * importable as long as it identifies warga by name and/or NIK; whatever
+     * else is present gets imported and the rest is completed manually.
+     */
+    private const SCORE_COLUMNS = [
         'nik' => 'NIK',
         'name' => 'Nama Kepala Keluarga',
         'address' => 'Alamat',
@@ -74,18 +80,15 @@ class CpbmImportService
         $headerRowIndex = $found['header_row_index'];
         $headerMap = $found['header_map'];
 
-        $missingHeaders = [];
-        foreach (self::REQUIRED_COLUMNS as $key => $label) {
-            if (! array_key_exists($key, $headerMap)) {
-                $missingHeaders[] = $label;
-            }
-        }
-
-        if (! empty($missingHeaders)) {
+        // Partial import: name and/or NIK is enough to identify a warga.
+        // Address, kelurahan, and everything else may be missing from the
+        // file and completed manually after import.
+        if (! array_key_exists('name', $headerMap) && ! array_key_exists('nik', $headerMap)) {
             throw new RuntimeException(
-                'Kolom wajib tidak ditemukan di file: ' . implode(', ', $missingHeaders)
-                . '. Pastikan file punya kolom NIK, nama kepala keluarga/CPBM, alamat, dan kelurahan '
-                . '(nama kolom boleh beda dari template, mis. "Nama CPBM" atau "Nama Kelurahan").'
+                'Kolom nama atau NIK tidak ditemukan di file. '
+                . 'Minimal file harus punya salah satu kolom identitas warga '
+                . '(mis. "Nama CPBM", "Nama Kepala Keluarga", "NIK", atau "NIK/KTP"); '
+                . 'kolom lain boleh tidak ada dan dilengkapi manual setelah import.'
             );
         }
 
@@ -208,7 +211,7 @@ class CpbmImportService
                     continue;
                 }
 
-                $existing = Cpbm::where('nik', $payload['nik'])->first();
+                $existing = ! empty($payload['nik']) ? Cpbm::where('nik', $payload['nik'])->first() : null;
 
                 if ($existing) {
                     if ($duplicateMode === 'skip') {
@@ -216,17 +219,19 @@ class CpbmImportService
                         continue;
                     }
 
+                    // Partial import must not erase data that already exists:
+                    // only fields actually present in the file overwrite.
                     $existing->update([
-                        'name' => $payload['name'],
-                        'address' => $payload['address'],
-                        'rt' => $payload['rt'],
-                        'rw' => $payload['rw'],
+                        'name' => $payload['name'] !== '(Belum ada nama)' ? $payload['name'] : $existing->name,
+                        'address' => $payload['address'] ?? $existing->address,
+                        'rt' => $payload['rt'] ?? $existing->rt,
+                        'rw' => $payload['rw'] ?? $existing->rw,
                         'district_id' => $payload['district_id'] ?? $existing->district_id,
-                        'region_id' => $payload['region_id'],
-                        'phone' => $payload['phone'],
-                        'latitude' => $payload['latitude'],
-                        'longitude' => $payload['longitude'],
-                        'notes' => $payload['notes'],
+                        'region_id' => $payload['region_id'] ?? $existing->region_id,
+                        'phone' => $payload['phone'] ?? $existing->phone,
+                        'latitude' => $payload['latitude'] ?? $existing->latitude,
+                        'longitude' => $payload['longitude'] ?? $existing->longitude,
+                        'notes' => $payload['notes'] ?? $existing->notes,
                         'updated_by' => $user->id,
                     ]);
                     $updated++;
@@ -390,7 +395,7 @@ class CpbmImportService
                 }
 
                 foreach ($candidates as $candidate) {
-                    $requiredFound = count(array_intersect_key(self::REQUIRED_COLUMNS, $candidate['map']));
+                    $requiredFound = count(array_intersect_key(self::SCORE_COLUMNS, $candidate['map']));
                     // [required columns, total known columns]; strictly greater
                     // wins, so ties keep the earliest sheet/row.
                     $score = [$requiredFound, count($candidate['map'])];
@@ -419,7 +424,7 @@ class CpbmImportService
     private function isSkippableRow(array $row): bool
     {
         $map = $this->mapHeaders($row);
-        if (count(array_intersect_key(self::REQUIRED_COLUMNS, $map)) >= 3) {
+        if (count(array_intersect_key(self::SCORE_COLUMNS, $map)) >= 3) {
             return true;
         }
 
@@ -471,6 +476,44 @@ class CpbmImportService
             }
         }
 
+        // Fuzzy fallback for headers no alias list predicted, e.g. "NIK/KTP",
+        // "No. KTP-el", "Nama Warga Penerima", "Kelurahan/Desa Domisili".
+        // Exact matches above win first, so "Nama Kelurahan" stays village.
+        $fuzzyRules = [
+            'nik' => ['nik', 'ktp'],
+            'village' => ['kelurahan', 'desa'],
+            'district' => ['kecamatan'],
+            'rt_rw' => ['rt_rw'],
+            'name' => ['nama'],
+            'address' => ['alamat'],
+            'phone' => ['telepon', 'handphone', 'whatsapp', 'no_hp', 'nomor_hp'],
+            'notes' => ['catatan', 'keterangan'],
+        ];
+
+        foreach ($headerRow as $colIndex => $rawHeader) {
+            if (in_array($colIndex, $map, true)) {
+                continue;
+            }
+
+            $normalized = $this->normalizeHeader((string) $rawHeader);
+            if ($normalized === '') {
+                continue;
+            }
+            $tokens = explode('_', $normalized);
+
+            foreach ($fuzzyRules as $canonical => $needles) {
+                if (array_key_exists($canonical, $map)) {
+                    continue;
+                }
+                foreach ($needles as $needle) {
+                    if (in_array($needle, $tokens, true) || str_contains($normalized, $needle)) {
+                        $map[$canonical] = $colIndex;
+                        break 2;
+                    }
+                }
+            }
+        }
+
         return $map;
     }
 
@@ -491,6 +534,13 @@ class CpbmImportService
             $parts = preg_split('#[/\-]#', $get('rt_rw')) ?: [];
             $rt = $rt !== '' ? $rt : $this->cleanTextNumeric(trim($parts[0] ?? ''));
             $rw = $rw !== '' ? $rw : $this->cleanTextNumeric(trim($parts[1] ?? ''));
+        }
+
+        // RT/RW often only exists inside the address text, e.g.
+        // "KARYA BAKTI RT 01 RW10 KARYAMULYA KESAMBI, Kota Cirebon".
+        if (($rt === '' || $rw === '') && preg_match('/\bRT\.?\s*(\d{1,3})\s*\/?\s*RW\.?\s*(\d{1,3})\b/i', $get('address'), $m)) {
+            $rt = $rt !== '' ? $rt : str_pad($m[1], 3, '0', STR_PAD_LEFT);
+            $rw = $rw !== '' ? $rw : str_pad($m[2], 3, '0', STR_PAD_LEFT);
         }
 
         return [
@@ -556,89 +606,89 @@ class CpbmImportService
         string $duplicateMode
     ): array {
         $errors = [];
+        // Partial import: missing/invalid optional data never blocks the row.
+        // It is imported with what exists and flagged for manual completion.
+        $incomplete = [];
 
         $nik = preg_replace('/[\s\-]+/', '', $row['nik']) ?? '';
+        $nikValid = true;
         if ($nik === '') {
-            $errors[] = 'NIK wajib diisi.';
+            $nikValid = false;
+            $incomplete[] = 'NIK belum ada';
         } elseif (preg_match('/[eE]\+/', $row['raw_nik'])) {
-            $errors[] = "NIK '{$row['raw_nik']}' terformat notasi ilmiah Excel; ubah format kolom NIK menjadi Text.";
-        } elseif (mb_strlen($nik) > 20) {
-            $errors[] = 'NIK maksimal 20 karakter.';
-        } elseif (! preg_match('/^[0-9]{16}$/', $nik)) {
-            if (! preg_match('/^[0-9A-Za-z]{6,20}$/', $nik)) {
-                $errors[] = 'Format NIK tidak valid (harus 16 digit angka).';
-            }
+            $nikValid = false;
+            $incomplete[] = "NIK terformat notasi ilmiah Excel ({$row['raw_nik']}), isi ulang manual";
+        } elseif (! preg_match('/^[0-9A-Za-z]{6,20}$/', $nik)) {
+            $nikValid = false;
+            $incomplete[] = "format NIK '{$nik}' tidak valid, isi ulang manual";
+        }
+        $storedNik = $nikValid ? $nik : null;
+
+        $name = $row['name'];
+        if ($name === '' && ! $nikValid) {
+            $errors[] = 'Baris tidak punya nama maupun NIK yang valid, tidak bisa diimport.';
+        } elseif ($name === '') {
+            $name = '(Belum ada nama)';
+            $incomplete[] = 'nama belum ada';
+        }
+        if (mb_strlen($name) > 255) {
+            $name = mb_substr($name, 0, 255);
         }
 
-        if ($row['name'] === '') {
-            $errors[] = 'Nama Kepala Keluarga wajib diisi.';
-        } elseif (mb_strlen($row['name']) > 255) {
-            $errors[] = 'Nama maksimal 255 karakter.';
+        $address = $row['address'];
+        if ($address === '') {
+            $incomplete[] = 'alamat belum ada';
+        } elseif (mb_strlen($address) > 500) {
+            $address = mb_substr($address, 0, 500);
         }
 
-        if ($row['address'] === '') {
-            $errors[] = 'Alamat wajib diisi.';
-        } elseif (mb_strlen($row['address']) > 500) {
-            $errors[] = 'Alamat maksimal 500 karakter.';
-        }
+        $rt = mb_substr($row['rt'], 0, 10);
+        $rw = mb_substr($row['rw'], 0, 10);
+        $phone = mb_substr($row['phone'], 0, 30);
+        $notes = mb_substr($row['notes'], 0, 1000);
 
-        if (mb_strlen($row['rt']) > 10) {
-            $errors[] = 'RT maksimal 10 karakter.';
-        }
-        if (mb_strlen($row['rw']) > 10) {
-            $errors[] = 'RW maksimal 10 karakter.';
-        }
-        if (mb_strlen($row['phone']) > 30) {
-            $errors[] = 'Nomor HP/telepon maksimal 30 karakter.';
-        }
-        if (mb_strlen($row['notes']) > 1000) {
-            $errors[] = 'Catatan maksimal 1000 karakter.';
-        }
-
-        // Resolve district & village in Kota Cirebon
+        // Resolve district & village in Kota Cirebon (optional)
         $matchedDistrict = $this->resolveDistrict($row['district'], $districts);
         if ($row['district'] !== '' && ! $matchedDistrict) {
-            $errors[] = "Kecamatan '{$row['district']}' tidak ditemukan di Kota Cirebon.";
+            $incomplete[] = "kecamatan '{$row['district']}' tidak dikenali";
         }
 
         $matchedVillage = $this->resolveVillage($row['village'], $villages, $matchedDistrict?->id);
         if ($row['village'] === '') {
-            $errors[] = 'Kelurahan wajib diisi.';
+            $incomplete[] = 'kelurahan belum ada';
         } elseif (! $matchedVillage) {
-            $errors[] = "Kelurahan '{$row['village']}' tidak ditemukan di Kota Cirebon.";
+            $incomplete[] = "kelurahan '{$row['village']}' tidak dikenali";
         } elseif ($matchedDistrict && $matchedVillage->parent_id && $matchedVillage->parent_id !== $matchedDistrict->id) {
-            $errors[] = "Kelurahan '{$matchedVillage->name}' tidak berada di Kecamatan '{$matchedDistrict->name}'.";
+            $incomplete[] = "kelurahan '{$matchedVillage->name}' tidak berada di Kecamatan '{$matchedDistrict->name}', kecamatan mengikuti kelurahan";
+            $matchedDistrict = null;
         }
 
-        // Validate optional coordinates (Kota Cirebon bounds matching CpbmRequest)
+        // Optional coordinates: invalid ones are dropped, not fatal.
         $lat = null;
         $lng = null;
-        $hasLat = $row['latitude'] !== '';
-        $hasLng = $row['longitude'] !== '';
-
-        if ($hasLat !== $hasLng) {
-            $errors[] = 'Latitude dan Longitude harus diisi berpasangan.';
-        } elseif ($hasLat && $hasLng) {
-            if (! is_numeric($row['latitude']) || ! is_numeric($row['longitude'])) {
-                $errors[] = 'Latitude dan Longitude harus berupa angka.';
-            } else {
+        if ($row['latitude'] !== '' && $row['longitude'] !== '') {
+            if (is_numeric($row['latitude']) && is_numeric($row['longitude'])) {
                 $lat = (float) $row['latitude'];
                 $lng = (float) $row['longitude'];
-
                 if ($lat < -6.7500 || $lat > -6.6900 || $lng < 108.5350 || $lng > 108.5800) {
-                    $errors[] = 'Koordinat berada di luar batas wilayah Kota Cirebon.';
+                    $lat = $lng = null;
+                    $incomplete[] = 'koordinat di luar Kota Cirebon, diabaikan';
                 }
+            } else {
+                $incomplete[] = 'koordinat bukan angka, diabaikan';
             }
+        } elseif ($row['latitude'] !== '' || $row['longitude'] !== '') {
+            $incomplete[] = 'koordinat tidak berpasangan, diabaikan';
         }
 
         // Detect duplicate NIK within the same file
-        if ($nik !== '' && isset($seenNiksInFile[$nik])) {
-            $errors[] = "NIK duplikat dengan baris {$seenNiksInFile[$nik]} di dalam file yang sama.";
-        } elseif ($nik !== '') {
-            $seenNiksInFile[$nik] = $row['row_number'];
+        if ($storedNik !== null && isset($seenNiksInFile[$storedNik])) {
+            $errors[] = "NIK duplikat dengan baris {$seenNiksInFile[$storedNik]} di dalam file yang sama.";
+        } elseif ($storedNik !== null) {
+            $seenNiksInFile[$storedNik] = $row['row_number'];
         }
 
-        $existing = $nik !== '' ? $existingByNik->get($nik) : null;
+        $existing = $storedNik !== null ? $existingByNik->get($storedNik) : null;
 
         if (! empty($errors)) {
             $status = 'error';
@@ -656,35 +706,40 @@ class CpbmImportService
             $message = 'Siap ditambahkan sebagai CPBM baru.';
         }
 
+        if ($status !== 'error' && ! empty($incomplete)) {
+            $message .= ' Perlu dilengkapi manual: ' . implode('; ', $incomplete) . '.';
+        }
+
         $districtId = $matchedVillage?->parent_id ?? $matchedDistrict?->id;
 
         return [
             'row_number' => $row['row_number'],
             'nik' => $nik,
-            'name' => $row['name'],
-            'address' => $row['address'],
-            'rt' => $row['rt'] !== '' ? $row['rt'] : null,
-            'rw' => $row['rw'] !== '' ? $row['rw'] : null,
+            'name' => $name,
+            'address' => $address,
+            'rt' => $rt !== '' ? $rt : null,
+            'rw' => $rw !== '' ? $rw : null,
             'district_name' => $matchedVillage?->parent?->name ?? $matchedDistrict?->name ?? ($row['district'] ?: '-'),
             'village_name' => $matchedVillage?->name ?? ($row['village'] ?: '-'),
-            'phone' => $row['phone'] !== '' ? $row['phone'] : null,
+            'phone' => $phone !== '' ? $phone : null,
             'latitude' => $lat,
             'longitude' => $lng,
             'status' => $status,
             'message' => $message,
             'errors' => $errors,
-            'payload' => empty($errors) && $matchedVillage ? [
-                'nik' => $nik,
-                'name' => $row['name'],
-                'address' => $row['address'],
-                'rt' => $row['rt'] !== '' ? $row['rt'] : null,
-                'rw' => $row['rw'] !== '' ? $row['rw'] : null,
+            'incomplete' => $incomplete,
+            'payload' => empty($errors) ? [
+                'nik' => $storedNik,
+                'name' => $name,
+                'address' => $address !== '' ? $address : null,
+                'rt' => $rt !== '' ? $rt : null,
+                'rw' => $rw !== '' ? $rw : null,
                 'district_id' => $districtId,
-                'region_id' => $matchedVillage->id,
-                'phone' => $row['phone'] !== '' ? $row['phone'] : null,
+                'region_id' => $matchedVillage?->id,
+                'phone' => $phone !== '' ? $phone : null,
                 'latitude' => $lat,
                 'longitude' => $lng,
-                'notes' => $row['notes'] !== '' ? $row['notes'] : null,
+                'notes' => $notes !== '' ? $notes : null,
             ] : null,
         ];
     }

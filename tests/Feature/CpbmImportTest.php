@@ -99,10 +99,12 @@ test('surveyor can preview and import multiple cpbm rows from xlsx and update du
         $preview = session('cpbm_import_preview');
         expect($preview)->not->toBeNull();
         expect($preview['summary']['total_rows'])->toBe(3);
-        expect($preview['summary']['create_count'])->toBe(1);
+        // Partial import: the unrecognized-kelurahan row is no longer an
+        // error; it imports with region null for manual completion.
+        expect($preview['summary']['create_count'])->toBe(2);
         expect($preview['summary']['update_count'])->toBe(1);
-        expect($preview['summary']['error_count'])->toBe(1);
-        expect($preview['summary']['ready_count'])->toBe(2);
+        expect($preview['summary']['error_count'])->toBe(0);
+        expect($preview['summary']['ready_count'])->toBe(3);
 
         $commitRes = $this->actingAs($this->surveyor)
             ->post(route('cpbm.import.store'), [
@@ -127,9 +129,11 @@ test('surveyor can preview and import multiple cpbm rows from xlsx and update du
             'created_by' => $this->surveyor->id,
         ]);
 
-        // Invalid village row not saved
-        $this->assertDatabaseMissing('cpbms', [
+        // Unrecognized village row saved without region, completed manually
+        $this->assertDatabaseHas('cpbms', [
             'nik' => '3274011122330003',
+            'name' => 'Warga Kelurahan Salah',
+            'region_id' => null,
         ]);
 
         // Import history recorded
@@ -137,8 +141,8 @@ test('surveyor can preview and import multiple cpbm rows from xlsx and update du
             'user_id' => $this->surveyor->id,
             'file_name' => 'data_cpbm.xlsx',
             'total_rows' => 3,
-            'success_rows' => 2,
-            'failed_rows' => 1,
+            'success_rows' => 3,
+            'failed_rows' => 0,
             'status' => 'completed',
         ]);
     } finally {
@@ -251,6 +255,55 @@ test('import accepts dinas-style excel: rekap sheet first, title rows, alias hea
             'rt' => '001',
             'rw' => '002',
             'region_id' => $this->villageSukapura->id,
+        ]);
+    } finally {
+        @unlink($tempPath);
+    }
+});
+
+test('import is partial: NIK/KTP header, no kelurahan column, RT/RW inside address', function () {
+    // Mirrors a real kelurahan list: identity + address only, header wording
+    // is "NIK/KTP", and RT/RW exists only inside the address text.
+    $spreadsheet = app(\App\Services\SpreadsheetService::class);
+    $xlsx = $spreadsheet->buildXlsx([
+        [
+            'name' => 'Data',
+            'rows' => [
+                ['No', 'Nama Warga', 'NIK/KTP', 'Alamat'],
+                [4, 'Warga Sebagian', '3274011122330004', 'KARYA BAKTI RT 01 RW10 KARYAMULYA KESAMBI, Kota Cirebon'],
+                [5, 'Warga Tanpa Nik', '', 'Jl. Fiktif Saja'],
+            ],
+        ],
+    ]);
+
+    $tempPath = tempnam(sys_get_temp_dir(), 'cpbm_partial_') . '.xlsx';
+    file_put_contents($tempPath, $xlsx);
+
+    try {
+        $file = new \Illuminate\Http\UploadedFile($tempPath, 'daftar-sebagian.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', null, true);
+
+        $res = $this->actingAs($this->admin)
+            ->post(route('cpbm.import.store'), [
+                'excel_file' => $file,
+                'duplicate_mode' => 'update',
+            ]);
+
+        $res->assertRedirect(route('cpbm.index'))
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('cpbms', [
+            'nik' => '3274011122330004',
+            'name' => 'Warga Sebagian',
+            'rt' => '001',
+            'rw' => '010',
+            'region_id' => null,
+        ]);
+
+        // Row without NIK still imports by name; NIK completed manually later.
+        $this->assertDatabaseHas('cpbms', [
+            'nik' => null,
+            'name' => 'Warga Tanpa Nik',
+            'region_id' => null,
         ]);
     } finally {
         @unlink($tempPath);

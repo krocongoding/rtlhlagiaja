@@ -205,7 +205,7 @@
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">
                             NIK (16 Digit) <span style="color:#ef4444;">*</span>
                         </label>
-                        <input type="text" name="nik" required maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="nik" maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                     </div>
 
                     <div>

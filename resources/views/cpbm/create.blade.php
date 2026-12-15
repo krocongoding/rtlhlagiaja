@@ -37,7 +37,7 @@
                     <label style="display:block; font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:6px;">
                         NIK (16 Digit) <span style="color:#ef4444;">*</span>
                     </label>
-                    <input type="text" name="nik" value="{{ old('nik') }}" required maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
+                    <input type="text" name="nik" value="{{ old('nik') }}" maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:10px 14px; border:1px solid var(--slate-300); border-radius:8px;">
                 </div>
 
                 <div>
