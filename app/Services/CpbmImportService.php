@@ -65,25 +65,15 @@ class CpbmImportService
         $duplicateMode = in_array($duplicateMode, ['update', 'skip'], true) ? $duplicateMode : 'update';
         $sheets = $this->spreadsheet->readSheets($file);
 
-        // Real CPBM files are not always template-shaped: the data may sit on
-        // a later sheet (after a rekap/cover sheet) and below title rows
-        // ("DAFTAR CALON PENERIMA ...", dinas name, year). So scan every sheet
-        // for the row that actually looks like the header instead of assuming
-        // the first non-empty row of the first sheet.
-        $found = $this->findHeader($sheets);
+        // Real CPBM files are not always template-shaped: data may sit below
+        // title rows ("DAFTAR CALON PENERIMA ...", dinas name, year) and is
+        // often split across several sheets (one tab per petugas/area, e.g.
+        // RIFAN / RENDI / RAMOS / OPI). So find the header on EVERY sheet and
+        // import all sheets that identify warga by name and/or NIK; rekap or
+        // cover sheets without an identity column are skipped.
+        $foundSheets = $this->findHeaders($sheets);
 
-        if ($found === null) {
-            throw new RuntimeException('File tidak berisi data atau semua baris kosong.');
-        }
-
-        $rawRows = $found['rows'];
-        $headerRowIndex = $found['header_row_index'];
-        $headerMap = $found['header_map'];
-
-        // Partial import: name and/or NIK is enough to identify a warga.
-        // Address, kelurahan, and everything else may be missing from the
-        // file and completed manually after import.
-        if (! array_key_exists('name', $headerMap) && ! array_key_exists('nik', $headerMap)) {
+        if (empty($foundSheets)) {
             throw new RuntimeException(
                 'Kolom nama atau NIK tidak ditemukan di file. '
                 . 'Minimal file harus punya salah satu kolom identitas warga '
@@ -95,18 +85,22 @@ class CpbmImportService
         $dataRows = [];
         $allNiks = [];
 
-        for ($i = $headerRowIndex + 1; $i < count($rawRows); $i++) {
-            $rawRow = $rawRows[$i];
-            if ($this->isRowEmpty($rawRow) || $this->isSkippableRow($rawRow)) {
-                continue;
-            }
+        foreach ($foundSheets as $found) {
+            $rawRows = $found['rows'];
+            for ($i = $found['header_row_index'] + 1; $i < count($rawRows); $i++) {
+                $rawRow = $rawRows[$i];
+                if ($this->isRowEmpty($rawRow) || $this->isSkippableRow($rawRow)) {
+                    continue;
+                }
 
-            $extracted = $this->extractRow($rawRow, $headerMap);
-            $extracted['row_number'] = $i + 1;
-            $dataRows[] = $extracted;
+                $extracted = $this->extractRow($rawRow, $found['header_map']);
+                $extracted['row_number'] = $i + 1;
+                $extracted['sheet_name'] = $found['sheet_name'];
+                $dataRows[] = $extracted;
 
-            if ($extracted['nik'] !== '') {
-                $allNiks[] = $extracted['nik'];
+                if ($extracted['nik'] !== '') {
+                    $allNiks[] = $extracted['nik'];
+                }
             }
         }
 
@@ -367,12 +361,19 @@ class CpbmImportService
      * @param  array<int, array{name: string, rows: array<int, array<int, string>>}>  $sheets
      * @return array{rows: array<int, array<int, string>>, header_row_index: int, header_map: array<string, int>}|null
      */
-    private function findHeader(array $sheets): ?array
+    /**
+     * Best header candidate per sheet, keeping only sheets that identify
+     * warga by name and/or NIK (data sheets), in workbook order.
+     *
+     * @return array<int, array{rows: array, header_row_index: int, header_map: array, sheet_name: string}>
+     */
+    private function findHeaders(array $sheets): array
     {
-        $best = null;
-        $bestScore = null;
+        $found = [];
 
         foreach ($sheets as $sheet) {
+            $best = null;
+            $bestScore = null;
             $rows = $sheet['rows'];
             $scanLimit = min(count($rows), 25);
 
@@ -406,13 +407,19 @@ class CpbmImportService
                             'rows' => $rows,
                             'header_row_index' => $candidate['last_row'],
                             'header_map' => $candidate['map'],
+                            'sheet_name' => (string) ($sheet['name'] ?? ''),
                         ];
                     }
                 }
             }
+
+            if ($best !== null
+                && (array_key_exists('name', $best['header_map']) || array_key_exists('nik', $best['header_map']))) {
+                $found[] = $best;
+            }
         }
 
-        return $best;
+        return $found;
     }
 
     /**
@@ -683,9 +690,9 @@ class CpbmImportService
 
         // Detect duplicate NIK within the same file
         if ($storedNik !== null && isset($seenNiksInFile[$storedNik])) {
-            $errors[] = "NIK duplikat dengan baris {$seenNiksInFile[$storedNik]} di dalam file yang sama.";
+            $errors[] = "NIK duplikat dengan {$seenNiksInFile[$storedNik]} di dalam file yang sama.";
         } elseif ($storedNik !== null) {
-            $seenNiksInFile[$storedNik] = $row['row_number'];
+            $seenNiksInFile[$storedNik] = trim(($row['sheet_name'] ?? '') . ' baris ' . $row['row_number']);
         }
 
         $existing = $storedNik !== null ? $existingByNik->get($storedNik) : null;
@@ -714,6 +721,7 @@ class CpbmImportService
 
         return [
             'row_number' => $row['row_number'],
+            'sheet_name' => $row['sheet_name'] ?? '',
             'nik' => $nik,
             'name' => $name,
             'address' => $address,

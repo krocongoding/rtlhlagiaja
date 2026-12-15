@@ -309,3 +309,57 @@ test('import is partial: NIK/KTP header, no kelurahan column, RT/RW inside addre
         @unlink($tempPath);
     }
 });
+
+test('import reads every data sheet in the workbook, skipping rekap sheets', function () {
+    // One tab per petugas (RIFAN / RENDI / ...), plus a rekap tab with no
+    // identity column that must not be imported as warga.
+    $spreadsheet = app(\App\Services\SpreadsheetService::class);
+    $xlsx = $spreadsheet->buildXlsx([
+        [
+            'name' => 'REKAP',
+            'rows' => [
+                ['Kecamatan', 'Kelurahan', 'Jumlah'],
+                ['Kesambi', 'Karyamulya', '3'],
+            ],
+        ],
+        [
+            'name' => 'RIFAN',
+            'rows' => [
+                ['No', 'Nama', 'NIK/KTP', 'Alamat'],
+                [1, 'Warga Sheet Satu', '3274011122330011', 'KARYA BAKTI RT 01 RW10'],
+                [2, 'Warga Sheet Satu B', '3274011122330012', 'Jl. Fiktif Satu'],
+            ],
+        ],
+        [
+            'name' => 'RENDI',
+            'rows' => [
+                ['DAFTAR CPBM WILAYAH RENDI'],
+                ['Nama CPBM', 'NIK', 'Nama Kelurahan'],
+                ['Warga Sheet Dua', '3274011122330013', 'KESENDEN'],
+            ],
+        ],
+    ]);
+
+    $tempPath = tempnam(sys_get_temp_dir(), 'cpbm_sheets_') . '.xlsx';
+    file_put_contents($tempPath, $xlsx);
+
+    try {
+        $file = new \Illuminate\Http\UploadedFile($tempPath, 'daftar-multi-sheet.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', null, true);
+
+        $res = $this->actingAs($this->admin)
+            ->post(route('cpbm.import.store'), [
+                'excel_file' => $file,
+                'duplicate_mode' => 'update',
+            ]);
+
+        $res->assertRedirect(route('cpbm.index'))
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('cpbms', ['nik' => '3274011122330011', 'name' => 'Warga Sheet Satu', 'rt' => '001', 'rw' => '010']);
+        $this->assertDatabaseHas('cpbms', ['nik' => '3274011122330012', 'name' => 'Warga Sheet Satu B']);
+        $this->assertDatabaseHas('cpbms', ['nik' => '3274011122330013', 'name' => 'Warga Sheet Dua', 'region_id' => $this->villageKesenden->id]);
+        $this->assertDatabaseCount('cpbms', 3);
+    } finally {
+        @unlink($tempPath);
+    }
+});

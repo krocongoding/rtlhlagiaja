@@ -139,7 +139,7 @@
                                 };
                             @endphp
                             <tr style="{{ $status === 'error' ? 'background:#fff5f5;' : '' }}">
-                                <td style="font-family:monospace; font-weight:700;">#{{ $row['row_number'] }}</td>
+                                <td style="font-family:monospace; font-weight:700;">#{{ $row['row_number'] }}@if(!empty($row['sheet_name']))<div class="muted" style="font-size:11px; font-weight:400;">{{ $row['sheet_name'] }}</div>@endif</td>
                                 <td style="font-family:monospace; font-weight:700;">{{ $row['nik'] ?: '-' }}</td>
                                 <td style="font-weight:700;">{{ $row['name'] ?: '-' }}</td>
                                 <td>
@@ -256,7 +256,7 @@
                 </h3>
                 <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--slate-700); line-height:1.7;">
                     <li><strong>Minimal ada nama atau NIK.</strong> File tidak harus sama dengan template: kolom apa pun yang ada akan diimport, yang tidak ada (alamat, kelurahan, dll.) bisa dilengkapi manual setelah import. Nama kolom variasi seperti <code>NIK/KTP</code>, <code>NIK Kepala Keluarga</code>, <code>Nama CPBM</code>, <code>Alamat Domisili</code>, dan <code>Nama Kelurahan</code> dikenali otomatis, begitu juga kolom gabungan <code>RT/RW</code> dan RT/RW yang tertulis di dalam alamat.</li>
-                    <li><strong>Opsional:</strong> <code>alamat</code>, <code>kelurahan</code>, <code>rt</code>, <code>rw</code>, <code>kecamatan</code>, <code>no_hp</code>, <code>latitude</code>, <code>longitude</code>, <code>catatan</code>. Kolom ekstra di luar daftar ini diabaikan, baris judul di atas header (kop dinas, judul daftar) boleh tetap ada, dan baris yang datanya belum lengkap tetap diimport dengan tanda &ldquo;perlu dilengkapi manual&rdquo; di pratinjau.</li>
+                    <li><strong>Opsional:</strong> <code>alamat</code>, <code>kelurahan</code>, <code>rt</code>, <code>rw</code>, <code>kecamatan</code>, <code>no_hp</code>, <code>latitude</code>, <code>longitude</code>, <code>catatan</code>. Kolom ekstra di luar daftar ini diabaikan, baris judul di atas header (kop dinas, judul daftar) boleh tetap ada, semua sheet/tab data di file ikut diimport (sheet rekap tanpa kolom nama/NIK dilewati), dan baris yang datanya belum lengkap tetap diimport dengan tanda &ldquo;perlu dilengkapi manual&rdquo; di pratinjau.</li>
                     <li><strong>Format NIK (16 digit):</strong> Pastikan kolom NIK bertipe <strong>Text</strong> di Excel agar tidak berubah menjadi notasi ilmiah (<code>3.274E+15</code>). Gunakan template <code>.xlsx</code> resmi yang sudah otomatis berformat Text.</li>
                     <li><strong>Kecamatan otomatis:</strong> Jika kolom <code>kecamatan</code> dikosongkan, sistem otomatis mengambil kecamatan induk berdasarkan <code>kelurahan</code>.</li>
                 </ul>
