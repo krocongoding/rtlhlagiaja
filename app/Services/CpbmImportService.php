@@ -108,6 +108,24 @@ class CpbmImportService
             throw new RuntimeException('Tidak ada baris data warga di bawah baris header.');
         }
 
+        // Drop rekap rows that slipped in: the "name" is just a kecamatan or
+        // kelurahan name with no NIK and no address — not a warga.
+        $regionNames = Region::query()->pluck('name')
+            ->map(fn ($n) => $this->normalizeRegionName((string) $n, ['kecamatan', 'kec', 'kelurahan', 'kel', 'desa']))
+            ->filter()->unique()->all();
+        $dataRows = array_values(array_filter($dataRows, function (array $row) use ($regionNames) {
+            if ($row['nik'] !== '' || $row['address'] !== '' || $row['name'] === '') {
+                return true;
+            }
+            $normalizedName = $this->normalizeRegionName($row['name'], ['kecamatan', 'kec', 'kelurahan', 'kel', 'desa']);
+
+            return ! in_array($normalizedName, $regionNames, true);
+        }));
+
+        if (empty($dataRows)) {
+            throw new RuntimeException('Tidak ada baris data warga di bawah baris header.');
+        }
+
         $existingByNik = Cpbm::query()
             ->whereIn('nik', array_values(array_unique($allNiks)))
             ->get()
@@ -413,8 +431,13 @@ class CpbmImportService
                 }
             }
 
+            // A data sheet identifies warga by NIK, or by name together with
+            // at least one other known column. A lone "Nama" column is far
+            // more likely a rekap (nama kecamatan/petugas + jumlah) than a
+            // warga list, and importing it creates junk CPBM rows.
             if ($best !== null
-                && (array_key_exists('name', $best['header_map']) || array_key_exists('nik', $best['header_map']))) {
+                && (array_key_exists('nik', $best['header_map'])
+                    || (array_key_exists('name', $best['header_map']) && count($best['header_map']) >= 2))) {
                 $found[] = $best;
             }
         }
@@ -510,6 +533,10 @@ class CpbmImportService
 
             foreach ($fuzzyRules as $canonical => $needles) {
                 if (array_key_exists($canonical, $map)) {
+                    continue;
+                }
+                if ($canonical === 'name'
+                    && array_intersect($tokens, ['kecamatan', 'kelurahan', 'desa', 'wilayah', 'petugas', 'surveyor', 'pendata', 'koordinator']) !== []) {
                     continue;
                 }
                 foreach ($needles as $needle) {

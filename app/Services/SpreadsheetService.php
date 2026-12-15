@@ -309,6 +309,12 @@ class SpreadsheetService
 
             $worksheets = [];
             foreach ($workbook->sheets->sheet ?? [] as $sheet) {
+                // Hidden / veryHidden sheets are not visible tabs in Excel;
+                // they often hold old or template data and must not be read.
+                $state = (string) ($sheet['state'] ?? 'visible');
+                if ($state === 'hidden' || $state === 'veryHidden') {
+                    continue;
+                }
                 $sheetAttr = $sheet->attributes('http://schemas.openxmlformats.org/officeDocument/2006/relationships');
                 $rId = (string) ($sheetAttr['id'] ?? '');
                 if ($rId !== '' && isset($relMap[$rId]) && isset($entries[$relMap[$rId]])) {

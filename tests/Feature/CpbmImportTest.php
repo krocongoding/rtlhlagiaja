@@ -363,3 +363,65 @@ test('import reads every data sheet in the workbook, skipping rekap sheets', fun
         @unlink($tempPath);
     }
 });
+
+test('import ignores hidden sheets and rekap sheets with kecamatan names', function () {
+    $spreadsheet = app(\App\Services\SpreadsheetService::class);
+    $xlsx = $spreadsheet->buildXlsx([
+        [
+            'name' => 'RIFAN',
+            'rows' => [
+                ['Nama', 'NIK/KTP', 'Alamat'],
+                ['Warga Asli', '3274011122330021', 'Jl. Fiktif Asli'],
+            ],
+        ],
+        [
+            // Rekap per kecamatan: must not become warga rows.
+            'name' => 'REKAP KECAMATAN',
+            'rows' => [
+                ['Nama Kecamatan', 'Nama Kelurahan', 'Jumlah'],
+                ['Kejaksan', 'KESENDEN', '10'],
+                ['Kesambi', 'Karyamulya', '7'],
+            ],
+        ],
+        [
+            // Will be marked hidden below: old/template data, not a visible tab.
+            'name' => 'DATA LAMA',
+            'rows' => [
+                ['Nama', 'NIK', 'Alamat'],
+                ['Warga Sheet Tersembunyi', '3274011122330099', 'Jl. Lama'],
+            ],
+        ],
+    ]);
+
+    $tempPath = tempnam(sys_get_temp_dir(), 'cpbm_hidden_') . '.xlsx';
+    file_put_contents($tempPath, $xlsx);
+
+    // Mark the DATA LAMA sheet as hidden in workbook.xml, like Excel does.
+    $zip = new ZipArchive;
+    $zip->open($tempPath);
+    $workbookXml = $zip->getFromName('xl/workbook.xml');
+    $workbookXml = str_replace('name="DATA LAMA"', 'name="DATA LAMA" state="hidden"', $workbookXml);
+    $zip->addFromString('xl/workbook.xml', $workbookXml);
+    $zip->close();
+
+    try {
+        $file = new \Illuminate\Http\UploadedFile($tempPath, 'daftar-hidden.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', null, true);
+
+        $res = $this->actingAs($this->admin)
+            ->post(route('cpbm.import.store'), [
+                'excel_file' => $file,
+                'duplicate_mode' => 'update',
+            ]);
+
+        $res->assertRedirect(route('cpbm.index'))
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('cpbms', ['nik' => '3274011122330021', 'name' => 'Warga Asli']);
+        $this->assertDatabaseMissing('cpbms', ['nik' => '3274011122330099']);
+        $this->assertDatabaseMissing('cpbms', ['name' => 'Kejaksan']);
+        $this->assertDatabaseMissing('cpbms', ['name' => 'Kesambi']);
+        $this->assertDatabaseCount('cpbms', 1);
+    } finally {
+        @unlink($tempPath);
+    }
+});
