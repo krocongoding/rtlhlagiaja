@@ -13,9 +13,6 @@
                 <i class="fa-solid fa-file-excel"></i>
                 <span>Import Excel / CSV</span>
             </a>
-            <a href="{{ route('cpbm.duplicates') }}" class="btn" style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
-                <span>Cek Duplikat</span>
-            </a>
             <button type="button" class="btn primary" onclick="openCpbmModal()" style="display:inline-flex; align-items:center; gap:6px;">
                 <span>+ Input CPBM Baru</span>
             </button>
@@ -203,19 +200,30 @@
             <form method="POST" action="{{ route('cpbm.store') }}" style="padding:20px 24px;">
                 @csrf
 
+                @if($errors->any())
+                    <div class="alert err" style="margin-bottom:16px;">
+                        <div>
+                            @foreach($errors->all() as $error)
+                                <div>{{ $error }}</div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div>
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">
                             NIK (16 Digit) <span style="color:#ef4444;">*</span>
                         </label>
-                        <input type="text" name="nik" maxlength="16" placeholder="32740..." style="width:100%; font-family:monospace; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="nik" id="modalNikInput" value="{{ old('nik') }}" maxlength="25" placeholder="32740..." autocomplete="off" style="width:100%; font-family:monospace; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <div id="modalNikWarning" style="display:none; font-size:12px; font-weight:700; color:#b91c1c; margin-top:6px;"></div>
                     </div>
 
                     <div>
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">
                             Nama Kepala Keluarga <span style="color:#ef4444;">*</span>
                         </label>
-                        <input type="text" name="name" required placeholder="Nama lengkap..." style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="name" value=\"{{ old('name') }}\" required placeholder="Nama lengkap..." style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                     </div>
                 </div>
 
@@ -223,23 +231,23 @@
                     <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">
                         Alamat (Nama Jalan / Blok) <span style="color:#ef4444;">*</span>
                     </label>
-                    <input type="text" name="address" required placeholder="Contoh: Jl. Pangeran Drajat Blok Melati" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                    <input type="text" name="address" value=\"{{ old('address') }}\" required placeholder="Contoh: Jl. Pangeran Drajat Blok Melati" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                 </div>
 
                 <div style="display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:14px; margin-bottom:14px;">
                     <div>
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">RT</label>
-                        <input type="text" name="rt" placeholder="001" maxlength="5" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="rt" value=\"{{ old('rt') }}\" placeholder="001" maxlength="5" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                     </div>
 
                     <div>
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">RW</label>
-                        <input type="text" name="rw" placeholder="002" maxlength="5" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="rw" value=\"{{ old('rw') }}\" placeholder="002" maxlength="5" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                     </div>
 
                     <div>
                         <label style="display:block; font-size:12px; font-weight:700; color:var(--slate-700); margin-bottom:4px;">No. Telepon / WA</label>
-                        <input type="text" name="phone" placeholder="08xxxxxxxxxx" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
+                        <input type="text" name="phone" value=\"{{ old('phone') }}\" placeholder="08xxxxxxxxxx" style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px;">
                     </div>
                 </div>
 
@@ -251,7 +259,7 @@
                         <select name="district_id" id="modalDistrictSelect" onchange="updateModalVillages(this.value)" required style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
                             <option value="">Pilih Kecamatan</option>
                             @foreach($districts as $d)
-                                <option value="{{ $d->id }}">{{ $d->name }}</option>
+                                <option value="{{ $d->id }}" {{ old('district_id') == $d->id ? 'selected' : '' }}>{{ $d->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -263,7 +271,7 @@
                         <select name="region_id" id="modalVillageSelect" required style="width:100%; font-size:13px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:8px; background:#fff;">
                             <option value="">Pilih Kecamatan Dahulu</option>
                             @foreach($villages as $v)
-                                <option value="{{ $v->id }}" data-parent="{{ $v->parent_id }}">{{ $v->name }}</option>
+                                <option value="{{ $v->id }}" data-parent="{{ $v->parent_id }}" {{ old('region_id') == $v->id ? 'selected' : '' }}>{{ $v->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -288,6 +296,40 @@
         function closeCpbmModal() {
             modal.style.display = 'none';
         }
+
+        @if($errors->any())
+            openCpbmModal();
+        @endif
+
+        // Live duplicate check while typing/pasting the NIK, so a repeated
+        // copy-paste is caught before clicking Simpan. The server still
+        // rejects duplicates on save as the final guard.
+        const nikInput = document.getElementById('modalNikInput');
+        const nikWarning = document.getElementById('modalNikWarning');
+        let nikCheckTimer = null;
+
+        nikInput.addEventListener('input', () => {
+            clearTimeout(nikCheckTimer);
+            const nik = nikInput.value.replace(/\D+/g, '');
+            nikWarning.style.display = 'none';
+            if (nik.length < 12) return;
+
+            nikCheckTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch('{{ route('cpbm.search') }}?q=' + encodeURIComponent(nik), {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    const results = await res.json();
+                    const existing = results.find(item => (item.nik || '').replace(/\D+/g, '') === nik);
+                    if (existing) {
+                        nikWarning.textContent = 'NIK ini sudah terdaftar atas nama ' + existing.name +
+                            (existing.village_name ? ' di Kelurahan ' + existing.village_name : '') +
+                            '. Data tidak akan bisa disimpan agar tidak duplikat.';
+                        nikWarning.style.display = 'block';
+                    }
+                } catch (e) { /* server-side check still applies on save */ }
+            }, 400);
+        });
 
         modal.addEventListener('click', function(e) {
             if (e.target === modal) {
